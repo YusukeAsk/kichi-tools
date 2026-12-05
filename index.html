@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>worktools</title>
-<meta name="description" content="仕事の便利ツールを無料で。登録不要のフリーツールで、PDF結合・PDF分割、CSVの行の絞り込み、よく使う正規表現の辞書などがブラウザだけで使えます。ファイルは外に送りません。">
-<meta name="keywords" content="仕事の便利ツール,無料,フリー,フリーツール,登録不要,PDF結合,PDF分割,CSV,正規表現">
+<meta name="description" content="仕事の便利ツールを無料で。登録不要のフリーツールで、PDF結合・PDF分割、CSVの行の絞り込み、よく使う正規表現の辞書、エクセル基礎の練習などがブラウザだけで使えます。ファイルは外に送りません。">
+<meta name="keywords" content="仕事の便利ツール,無料,フリー,フリーツール,登録不要,PDF結合,PDF分割,CSV,正規表現,エクセル,Excel,基礎,ショートカット">
 <meta property="og:title" content="worktools｜仕事の便利ツール（無料・登録不要）">
 <meta property="og:description" content="PDF結合・PDF分割、CSVの行の絞り込み、正規表現の辞書など。無料・登録不要のフリーツールで、ファイルは外に送りません。">
 <meta property="og:type" content="website">
@@ -174,7 +174,8 @@
     convert: '<path d="M4 8h14l-3-3M20 16H6l3 3"/>',
     filter: '<path d="M3 5h18l-7 8v6l-4 2v-8z"/>',
     regex: '<path d="M17 3v10M12.7 5.5l8.6 5M12.7 10.5l8.6-5"/><rect x="3" y="15" width="6" height="6" rx="1"/>',
-    pin:   '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><path d="M4 4l16 16"/>'
+    pin:   '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><path d="M4 4l16 16"/>',
+    excel: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/><path d="M13 13l4 4M17 13l-4 4"/>'
   };
   const GROUPS = [
     { name: "PDF", tools: [
@@ -193,6 +194,9 @@
       { id: "image-convert", icon: "convert", name: "画像の圧縮・形式変換", desc: "容量を小さくする。iPhoneの写真（HEIC）をJPGにするなど形式も変える", input: "画像ファイル" },
       { id: "image-pdf", icon: "image", name: "画像をPDFにまとめる", desc: "写真や画面キャプチャを並べて、1つのPDFにする", input: "画像ファイル" },
       { id: "exif-remove", icon: "pin", name: "写真の位置情報を消す", desc: "撮影場所などの情報を消してから人に渡す", input: "写真" }
+    ]},
+    { name: "Excel", tools: [
+      { id: "excel", icon: "excel", name: "エクセル基礎", desc: "事務でよく使う Excel の操作を、ブラウザの中の練習用 Excel で手を動かして覚える講座", input: "", ready: true }
     ]}
   ];
   const ALL = GROUPS.flatMap(g => g.tools.map(t => ({ ...t, group: g.name })));

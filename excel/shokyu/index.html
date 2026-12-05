@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>エクセル基礎 初級編｜worktools</title>
+<meta name="description" content="Excelが苦手な人のための、無料のエクセル基礎講座（初級編）。Ctrl＋C・Ctrl＋Z・Ctrl＋Shift＋↓などのショートカットや、SUM・AVERAGEなどの超基本の関数を、ブラウザの中の練習用Excelで手を動かして覚えます。登録不要。">
+<meta name="keywords" content="エクセル,Excel,基礎,初心者,初級,ショートカット,練習,無料,事務,関数,SUM">
+<meta property="og:title" content="エクセル基礎 初級編｜worktools">
+<meta property="og:description" content="事務でよく使うExcelの操作を、ブラウザの中の練習用Excelで手を動かして覚える無料の講座。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tools.kichi.page/excel/shokyu/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: やさしく、でも要点ははっきり。初めての人の横に座って教える先輩の声
+   IDEA: 方眼の「練習帳」。Excelのマス目そのものがノートの罫になっている
+   PICTURE: 本物そっくりのExcel画面。手を動かす場所がそのまま主役
+   COLOUR and TYPE: Excelの緑 #1d6b40 を主に、生成りの紙色、答え合わせの朱 #e0603a。見出しは Zen Maru Gothic
+   LAYOUT: 左に問題と手順、右に練習用のExcel。ホームは章のカードを時系列に */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f4ee,#14201a);--paper:light-dark(#ffffff,#1b2a22);--ink:light-dark(#1f2a24,#e8efe9);--sub:light-dark(#5b6a61,#a9b9ae);
+--g:#1d6b40;--g2:light-dark(#e3f0e7,#203a2b);--line:light-dark(#dfe4dc,#2d4436);--red:#e0603a;--red2:light-dark(#fdebe4,#3b2219);--yel:#f4c94a;--yel2:light-dark(#fff6d8,#3a3218)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif;overflow-x:clip}
+h1,h2,h3,.maru{font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif;line-height:1.25;text-wrap:balance}
+button{font:inherit;color:inherit}
+b,strong{font-weight:700}
+.kc{display:inline-block;min-width:2.1em;padding:.08em .55em;margin:0 .1em;border:1px solid #b9c2bb;border-bottom-width:3px;border-radius:7px;background:#fff;color:#1f2a24;font:600 .88em/1.5 "Noto Sans JP",sans-serif;text-align:center;white-space:nowrap}
+.plus{color:var(--sub);margin:0 .1em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:10px max(3vw,14px);background:var(--g);color:#fff}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;cursor:pointer;background:none;border:0;padding:0}
+.logo svg{flex:none}
+.logo b{font:900 19px/1.1 "Zen Maru Gothic",sans-serif;letter-spacing:.02em}
+.logo small{display:block;font:500 12px/1.2 "Noto Sans JP",sans-serif;opacity:.85}
+.top nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.top nav button{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer;min-height:36px}
+.top nav button:hover,.top nav a.back:hover{background:rgba(255,255,255,.22)}
+.top nav a.back{display:inline-flex;align-items:center;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 14px;font-size:14px;min-height:36px;background:none}
+.dl{color:var(--g);font-weight:700}
+:root[data-theme=dark] .dl{color:#8fd3a8}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .dl{color:#8fd3a8}}
+.prog{font-size:13px;opacity:.95;white-space:nowrap}
+.view{display:none}.view.on{display:block}
+@media(max-width:600px){.logo small,.prog,.top nav a.back{display:none}.top nav button{padding:5px 10px;font-size:13px}}
+</style>
+<header class="top">
+ <button class="logo" id="goHome" aria-label="ホームへ">
+  <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="7" fill="#fff"/><path d="M7 11h20M7 17h20M7 23h20M13 6v22M20 6v22" stroke="#1d6b40" stroke-width="1.6" opacity=".35"/><rect x="13" y="11" width="7" height="6" fill="none" stroke="#1d6b40" stroke-width="2.4"/><rect x="18.4" y="15.4" width="3.2" height="3.2" fill="#1d6b40"/></svg>
+  <span><b>エクセル基礎</b><small>初級編　事務でよく使う操作</small></span>
+ </button>
+ <nav><span class="prog" id="progTop"></span><a class="back" href="/#excel">worktools へ</a><button id="navHome">章のいちらん</button><button id="navCheat">キーの早見表</button></nav>
+</header>
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(28px,4vw,56px) max(5vw,16px) clamp(24px,3vw,40px);max-width:1240px;margin:0 auto}
+.hero h1 .ph{display:inline-block}
+.hero h1{font-size:clamp(26px,3vw,40px);margin:0 0 16px;font-weight:900;color:var(--g)}
+:root[data-theme=dark] .hero h1{color:#8fd3a8}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hero h1{color:#8fd3a8}}
+.hero p{margin:0 0 12px;max-width:34em;color:var(--sub)}
+.hero .go{margin-top:12px;display:inline-flex;align-items:center;gap:10px;background:var(--red);color:#fff;border:0;border-radius:14px;padding:14px 26px;font:700 18px/1 "Zen Maru Gothic",sans-serif;cursor:pointer;box-shadow:0 4px 0 #b8482a;min-height:52px}
+.hero .go:active{transform:translateY(3px);box-shadow:0 1px 0 #b8482a}
+.pic{position:relative;background:#fff;border-radius:16px;border:1px solid #d6ddd5;box-shadow:0 18px 40px -18px rgba(20,60,35,.35);overflow:hidden;color:#1f2a24}
+.pic .pt{background:#1d6b40;color:#fff;font-size:12px;padding:6px 12px}
+.pic table{border-collapse:collapse;width:100%;font:13px/1 "Meiryo","Yu Gothic UI","Noto Sans JP",sans-serif}
+.pic th{background:#f0f2f0;color:#555;font-weight:400;border:1px solid #dcdfdc;height:24px;width:34px}
+.pic td{border:1px solid #e3e6e3;height:24px;padding:0 6px;white-space:nowrap;overflow:hidden}
+.pic .hl{position:absolute;left:34px;width:calc(25% - 8px);border:2px solid #1d6b40;background:rgba(29,107,64,.12);top:calc(24px + 25px + 24px);height:24px;animation:grow 4.5s ease-in-out infinite}
+@keyframes grow{0%,18%{height:24px}45%,80%{height:calc(24px*7)}100%{height:24px}}
+.pic .keys{position:absolute;right:14px;bottom:14px;display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.95);padding:10px 12px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.15);font-size:18px}
+.steps{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.step b{display:block;font:700 17px/1.3 "Zen Maru Gothic",sans-serif;margin-bottom:4px}
+.step span{font-size:14px;color:var(--sub)}
+.step i{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--g);color:#fff;font:700 14px/1 sans-serif;margin-right:8px;vertical-align:-3px}
+.chs{max-width:1240px;margin:0 auto;padding:22px max(5vw,16px) 30px}
+.chs h2{font-size:26px;margin:8px 0 14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{position:relative;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px 14px;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:150px;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 24px -14px rgba(20,60,35,.5)}
+.card .no{font:900 13px/1 "Zen Maru Gothic",sans-serif;color:var(--g);background:var(--g2);border-radius:999px;padding:5px 10px;align-self:flex-start}
+.card h3{margin:2px 0 0;font-size:20px}
+.card p{margin:0;font-size:14px;color:var(--sub);line-height:1.55}
+.card .ks{margin-top:auto;font-size:13px;line-height:2}
+.card .bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:6px}
+.card .bar i{display:block;height:100%;background:var(--g)}
+.card.fin::after{content:"クリア";position:absolute;top:14px;right:14px;font:900 13px/1 "Zen Maru Gothic",sans-serif;color:#fff;background:var(--red);border-radius:999px;padding:6px 10px}
+.card.star{background:var(--yel2);border-color:#e8d28a}
+.note{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 50px;color:var(--sub);font-size:14px}
+.note div{background:var(--paper);border:1px dashed var(--line);border-radius:14px;padding:14px 18px}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.steps,.grid3{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main>
+<section class="view" id="vHome">
+ <div class="hero">
+  <div>
+   <h1><span class="ph">マウスで</span><span class="ph">がんばっていた</span><span class="ph">作業が、</span><br><span class="ph">キーひとつで</span><span class="ph">終わる。</span></h1>
+   <p>コピー、元に戻す、表の端まで一気に選ぶ、合計を出す、きれいに印刷する。毎日の事務作業でよく使う Excel の操作だけを、<b>右側の練習用 Excel で実際に手を動かしながら</b>覚えます。</p>
+   <p>やり方を読んだら、すぐ右の Excel で試せます。できたら自動でチェックがつくので、迷わず次へ進めます。</p>
+   <button class="go" id="startBtn">第1章からはじめる <span aria-hidden="true">→</span></button>
+  </div>
+  <div class="pic" aria-hidden="true">
+   <div class="pt">練習用の Excel（このサイトの中で本当に動きます）</div>
+   <table>
+    <tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
+    <tr><th>1</th><td><b>氏名</b></td><td><b>部署</b></td><td><b>入社日</b></td><td><b>売上</b></td></tr>
+    <tr><th>2</th><td>青木 さくら</td><td>営業部</td><td>2019/4/1</td><td style="text-align:right">420</td></tr>
+    <tr><th>3</th><td>石井 健太</td><td>総務部</td><td>2021/4/1</td><td style="text-align:right">180</td></tr>
+    <tr><th>4</th><td>上田 真央</td><td>経理部</td><td>2016/10/1</td><td style="text-align:right">260</td></tr>
+    <tr><th>5</th><td>江口 翔</td><td>営業部</td><td>2022/4/1</td><td style="text-align:right">515</td></tr>
+    <tr><th>6</th><td>大野 美里</td><td>企画部</td><td>2018/4/1</td><td style="text-align:right">330</td></tr>
+    <tr><th>7</th><td>加藤 悠</td><td>人事部</td><td>2020/7/1</td><td style="text-align:right">205</td></tr>
+    <tr><th>8</th><td>木村 恵</td><td>営業部</td><td>2015/4/1</td><td style="text-align:right">610</td></tr>
+    <tr><th>9</th><td colspan="4" style="color:#999">…200人分つづく</td></tr>
+   </table>
+   <div class="hl"></div>
+   <div class="keys"><span class="kc">Ctrl</span><span class="plus">＋</span><span class="kc">Shift</span><span class="plus">＋</span><span class="kc">↓</span></div>
+  </div>
+ </div>
+ <div class="steps">
+  <div class="step"><b><i>1</i>やり方を見る</b><span>押すキーと、うまくいくコツを確認</span></div>
+  <div class="step"><b><i>2</i>やってみる</b><span>右の練習用 Excel で、そのまま操作</span></div>
+  <div class="step"><b><i>3</i>できた！</b><span>正しくできると、自動でチェックがつきます</span></div>
+  <div class="step"><b><i>4</i>本物でも</b><span>章の最後に、練習ファイルで本物の Excel でも1回</span></div>
+ </div>
+ <div class="chs">
+  <h2>章のいちらん</h2>
+  <div class="grid3" id="chCards"></div>
+ </div>
+ <div class="note"><div><b>本物の Excel でも練習できます。</b>　<a class="dl" href="excel-renshu-shokyu.xlsx" download="Excel練習ファイル_初級編.xlsx">練習ファイル（Excel練習ファイル_初級編.xlsx）をダウンロード</a>して開くと、章ごとのシートに同じ練習が入っています。このサイトでできるようになったら、本物でも1回やってみると、もっと身につきます。<br>　練習の進み具合は、このブラウザに記録されます（別のパソコンやブラウザでは最初からになります）。</div></div>
+</section>
+<style>
+.lwrap{max-width:1500px;margin:0 auto;padding:16px max(2vw,12px) 40px}
+.lhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.lhead h2{margin:0;font-size:24px}
+.lhead .no{font:900 13px/1 "Zen Maru Gothic",sans-serif;color:#fff;background:var(--g);border-radius:999px;padding:6px 11px}
+.dots{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.dots button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 12px;font-size:13px;cursor:pointer;min-height:32px}
+.dots button.cur{background:var(--g);color:#fff;border-color:var(--g)}
+.dots button.ok::before{content:"✓ ";color:var(--red);font-weight:700}
+.dots button.cur.ok::before{color:#ffd9cc}
+.lgrid{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:980px){.lgrid{grid-template-columns:minmax(0,1fr)}}
+.lp{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 18px 20px;position:sticky;top:72px;max-height:calc(100vh - 86px);overflow:auto}
+@media(max-width:980px){.lp{position:static;max-height:none}}
+.tag{display:inline-block;font:700 12px/1 "Zen Maru Gothic",sans-serif;padding:6px 10px;border-radius:999px;background:var(--g2);color:var(--g);margin-bottom:8px}
+:root[data-theme=dark] .tag{color:#8fd3a8}
+.lp h3{font-size:22px;margin:0 0 10px}
+.sit{background:var(--yel2);border-radius:14px;padding:14px 16px;margin:0 0 14px;border:1px solid #ecd892;position:relative}
+.sit::before{content:"場面";position:absolute;top:-10px;left:14px;font:900 12px/1 "Zen Maru Gothic",sans-serif;background:var(--yel);color:#4a3a00;padding:5px 9px;border-radius:999px}
+.sit.mini{padding:10px 14px;font-size:15px;margin-bottom:12px}
+.sit.mini::before{content:"こんなとき"}
+.q{font:900 20px/1.3 "Zen Maru Gothic",sans-serif;color:var(--red);margin:4px 0 10px}
+.ch{display:block;width:100%;text-align:left;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:11px 14px;margin:0 0 8px;cursor:pointer;line-height:1.5;min-height:48px}
+.ch:hover{border-color:var(--g)}
+.ch .mk{float:left;width:28px;font:900 18px/1.4 "Zen Maru Gothic",sans-serif}
+.ch .t{display:block;margin-left:28px}
+.ch .n{display:block;margin:6px 0 0 28px;font-size:14px;color:var(--sub)}
+.ch.best{border-color:var(--red);background:var(--red2)}
+.ch.best .mk{color:var(--red)}
+.ch.ok .mk{color:#c48a00}.ch.ng .mk{color:#8a958e}
+.ch.dim{opacity:.85}
+.how{border-top:2px dashed var(--line);margin-top:14px;padding-top:12px}
+.how h4{margin:0 0 8px;font:900 17px/1.3 "Zen Maru Gothic",sans-serif;color:var(--g)}
+:root[data-theme=dark] .how h4{color:#8fd3a8}
+.krow{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;margin:0 0 8px;font-size:17px}
+.krow em{font-style:normal;font-size:14px;color:var(--sub);margin-left:6px}
+.mouse{background:var(--g2);border-radius:10px;padding:8px 12px;font-size:14px;margin:0 0 8px}
+.pts{margin:6px 0 0;padding-left:1.2em;font-size:15px}
+.pts li{margin:4px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:12px 20px;font:700 16px/1 "Zen Maru Gothic",sans-serif;cursor:pointer;min-height:46px}
+.btn.main{background:var(--red);color:#fff;box-shadow:0 3px 0 #b8482a}
+.btn.main:active{transform:translateY(2px);box-shadow:0 1px 0 #b8482a}
+.btn.sub{background:var(--g2);color:var(--ink)}
+.brow{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.tasks{list-style:none;margin:6px 0 0;padding:0}
+.tasks li{position:relative;padding:10px 12px 10px 44px;border-radius:12px;margin:0 0 6px;border:1px solid var(--line);font-size:15px;line-height:1.55;background:var(--paper)}
+.tasks li::before{content:"";position:absolute;left:12px;top:11px;width:22px;height:22px;border-radius:50%;border:2px solid #b8c2bb;background:var(--paper)}
+.tasks li.now{border:2px solid var(--g);background:var(--g2)}
+.tasks li.done{color:var(--sub)}
+.tasks li.done::before{background:var(--red);border-color:var(--red)}
+.tasks li.done::after{content:"";position:absolute;left:19px;top:15px;width:7px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.tasks li.later{opacity:.55}
+.hint{margin-top:6px;background:var(--paper);border-left:4px solid var(--yel);padding:8px 10px;border-radius:6px;font-size:14px}
+.hbtn{background:none;border:0;color:var(--g);text-decoration:underline;cursor:pointer;padding:4px 0;font-size:14px}
+:root[data-theme=dark] .hbtn{color:#8fd3a8}
+.yay{text-align:center;padding:6px 0 2px}
+.yay .big{font:900 34px/1.1 "Zen Maru Gothic",sans-serif;color:var(--red);animation:pop .5s ease-out}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+.tip{background:var(--g2);border-radius:12px;padding:12px 14px;margin-top:10px;font-size:15px;text-align:left}
+.sumk{margin:8px 0;padding:0;list-style:none}
+.sumk li{display:flex;align-items:center;flex-wrap:wrap;gap:4px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.sumk li em{font-style:normal;color:var(--sub);margin-left:auto;font-size:14px}
+.real{background:var(--yel2);border:1px solid #ecd892;border-radius:12px;padding:10px 14px;font-size:14px;margin-top:10px}
+.simcol{position:relative}
+.simhelp{font-size:13px;color:var(--sub);margin:8px 2px 0}
+</style>
+<section class="view" id="vLesson">
+ <div class="lwrap">
+  <div class="lhead"><span class="no" id="lNo"></span><h2 id="lTitle"></h2><div class="dots" id="lDots"></div></div>
+  <div class="lgrid">
+   <aside class="lp" id="lp"></aside>
+   <div class="simcol">
+<style>
+.sim{position:relative;background:#fff;color:#222;border:1px solid #c9d0ca;border-radius:12px;overflow:hidden;box-shadow:0 14px 34px -20px rgba(20,60,35,.45);font:13px/1.2 "Meiryo","Yu Gothic UI","Noto Sans JP",sans-serif;user-select:none;-webkit-user-select:none}
+.xtitle{display:flex;align-items:center;gap:6px;background:#1d6b40;color:#fff;padding:5px 10px;font-size:12px}
+.xtitle .qa{background:none;border:0;color:#fff;cursor:pointer;width:28px;height:24px;border-radius:4px;display:grid;place-items:center}
+.xtitle .qa:hover{background:rgba(255,255,255,.18)}
+.xtitle .nm{margin:0 auto;opacity:.95}
+.xtabs{display:flex;gap:2px;background:#1d6b40;padding:0 8px;overflow-x:auto}
+.xtabs button{background:none;border:0;color:#e5f2e9;padding:6px 14px 7px;font-size:13px;cursor:pointer;border-radius:6px 6px 0 0;white-space:nowrap}
+.xtabs button.on{background:#f3f3f3;color:#1d6b40;font-weight:700}
+.xtabs button.file{background:#155232;color:#fff}
+.xrib{display:flex;align-items:stretch;gap:4px;background:#f3f3f3;border-bottom:1px solid #d5d5d5;padding:6px 8px;min-height:70px;flex-wrap:wrap}
+.rg{display:flex;align-items:stretch;gap:2px;padding:0 8px;border-right:1px solid #dadada;position:relative}
+.rg:last-child{border-right:0}
+.rb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:52px;padding:4px 6px;border:1px solid transparent;background:none;border-radius:4px;cursor:pointer;font-size:12px;color:#333;line-height:1.15}
+.rb:hover{background:#e3e3e3;border-color:#cfcfcf}
+.rb .ic{font:700 18px/1 "Meiryo",sans-serif;height:22px;display:grid;place-items:center;color:#1d6b40}
+.rb.sm{min-width:40px}
+.rb .dd{font-size:9px;opacity:.7}
+.rb.on{background:#cfe3d6;border-color:#9fc4ad}
+.xfbar{display:flex;align-items:center;border-bottom:1px solid #d5d5d5;background:#fff;height:28px}
+.namebox{width:86px;height:100%;border-right:1px solid #d5d5d5;display:flex;align-items:center;padding:0 8px;font-size:13px}
+.fx{width:34px;text-align:center;color:#888;font-style:italic;border-right:1px solid #d5d5d5;height:100%;display:grid;place-items:center}
+.fcont{flex:1;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+.gw{position:relative;height:440px;overflow:auto;background:#fff;outline:none}
+@media(max-width:600px){.gw{height:360px}}
+.gin{position:relative;width:max-content}
+#grid{border-collapse:separate;border-spacing:0;table-layout:fixed}
+#grid th{background:#f0f0f0;color:#444;font-weight:400;border-right:1px solid #d4d4d4;border-bottom:1px solid #d4d4d4;height:22px;padding:0;text-align:center;position:sticky;top:0;z-index:6;cursor:default}
+#grid th.rh{position:sticky;left:0;z-index:5;width:40px;text-align:center;font-size:12px}
+#grid th.corner{left:0;z-index:7;background:#e6e6e6}
+#grid th.hsel{background:#d5e6db;color:#1d6b40;font-weight:700;border-bottom-color:#1d6b40}
+#grid th.rh.hsel{border-right:2px solid #1d6b40}
+#grid th.flt{color:#1a5fb4}
+#grid th .rz{position:absolute;top:0;right:-4px;width:8px;height:100%;cursor:col-resize;z-index:2}
+#grid td{border-right:1px solid #e1e1e1;border-bottom:1px solid #e1e1e1;height:22px;padding:0 3px;white-space:nowrap;overflow:hidden;position:relative;font-size:13px;color:#111}
+#grid td.ov{overflow:visible;z-index:1}
+#grid td.r{text-align:right}#grid td.c{text-align:center}
+#grid td.b{font-weight:700}
+#grid td.bd{border:1px solid #333;border-left-width:0;border-top-width:0;box-shadow:-1px -1px 0 #333}
+#grid td.insel{background:#dde9e1}
+#grid td.act{background:#fff}
+#grid tr.frz td,#grid tr.frz th.rh{position:sticky;top:23px;z-index:4;background:#fff}
+#grid tr.frz th.rh{z-index:6;background:#f0f0f0}
+#grid tr.frz td.insel{background:#dde9e1}
+#grid tr.frz{box-shadow:0 2px 0 #9aa}
+#grid tr.frz td{border-bottom:2px solid #8c8c8c}
+#grid tr.hid{display:none}
+.fbtn{position:absolute;right:1px;top:2px;width:17px;height:17px;border:1px solid #b5b5b5;background:#f7f7f7;border-radius:2px;font-size:9px;line-height:15px;text-align:center;cursor:pointer;color:#444;z-index:2;padding:0}
+.fbtn.on{color:#1a5fb4;border-color:#1a5fb4}
+.box{position:absolute;pointer-events:none;z-index:3;display:none}
+#selbox{border:2px solid #1d6b40}
+#actbox{border:2px solid #1d6b40;z-index:3}
+#fillh{position:absolute;width:8px;height:8px;background:#1d6b40;border:1px solid #fff;z-index:5;cursor:crosshair;display:none}
+#clipbox{border:2px dashed #1d6b40;animation:ants .6s linear infinite}
+@keyframes ants{50%{border-color:#7fb593}}
+#refbox{border:2px solid #2b6fd6;background:rgba(43,111,214,.08)}
+#fillbox{border:1px dashed #555}
+#ed{position:absolute;z-index:8;border:2px solid #1d6b40;padding:1px 3px;font:13px/18px "Meiryo","Yu Gothic UI","Noto Sans JP",sans-serif;resize:none;overflow:hidden;white-space:pre;background:#fff;color:#111;outline:none;margin:0;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+#ed.idle{opacity:0;width:4px!important;pointer-events:none;box-shadow:none}
+.xsheets{display:flex;align-items:center;gap:6px;background:#f3f3f3;border-top:1px solid #d5d5d5;padding:3px 10px;font-size:12px}
+.xsheets span{background:#fff;border-bottom:2px solid #1d6b40;color:#1d6b40;font-weight:700;padding:3px 14px}
+.xstat{display:flex;gap:16px;align-items:center;background:#1d6b40;color:#fff;font-size:12px;padding:4px 10px;min-height:24px;flex-wrap:wrap}
+.xstat #stCalc{margin-left:auto}
+.keyshow{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);display:none;align-items:center;gap:4px;background:rgba(25,35,28,.88);color:#fff;padding:10px 16px;border-radius:14px;font-size:20px;z-index:30;pointer-events:none}
+.keyshow.on{display:flex}
+.keyshow .kc{font-size:17px}
+.toast{position:absolute;left:50%;top:150px;transform:translateX(-50%);background:#233;color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;z-index:31;display:none;box-shadow:0 8px 20px rgba(0,0,0,.25);max-width:90%;text-align:center}
+.toast.on{display:block;animation:pop .3s ease-out}
+.menu{position:absolute;z-index:40;background:#fff;border:1px solid #c8c8c8;box-shadow:0 8px 24px rgba(0,0,0,.2);padding:4px 0;min-width:190px;display:none;font-size:13px}
+.menu.on{display:block}
+.menu button{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:7px 14px;text-align:left;cursor:pointer;font-size:13px;color:#222}
+.menu button:hover{background:#e6f0ea}
+.menu .mi{width:18px;text-align:center;color:#1d6b40;font-weight:700}
+.menu hr{border:0;border-top:1px solid #e2e2e2;margin:4px 0}
+.menu .lbl{padding:4px 14px 2px;color:#666;font-size:12px}
+.menu .pops{display:flex;gap:6px;padding:4px 14px 6px}
+.menu .pops button{width:auto;flex-direction:column;gap:2px;border:1px solid #ccc;border-radius:4px;padding:5px 8px;font-size:11px;align-items:center}
+.menu .pops button b{font-size:14px;color:#1d6b40}
+.dlg{position:absolute;z-index:45;background:#fff;border:1px solid #bbb;box-shadow:0 12px 32px rgba(0,0,0,.28);border-radius:6px;display:none;font-size:13px;color:#222}
+.dlg.on{display:block}
+.dlg .dh{background:#f3f3f3;padding:8px 12px;border-bottom:1px solid #ddd;font-weight:700;display:flex}
+.dlg .dh button{margin-left:auto;border:0;background:none;cursor:pointer;font-size:15px}
+.dlg .db{padding:12px}
+.dlg input[type=text]{font-size:16px;padding:5px 8px;border:1px solid #aaa;border-radius:3px;width:100%}
+.dlg .row{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+.dlg .row button,.pv button.pbtn{border:1px solid #aaa;background:#f6f6f6;padding:6px 14px;border-radius:3px;cursor:pointer;font-size:13px;min-height:32px}
+.dlg .row button.pri{background:#1d6b40;color:#fff;border-color:#1d6b40}
+.dlg label{display:flex;align-items:center;gap:8px;padding:3px 0;cursor:pointer}
+.flist{max-height:170px;overflow:auto;border:1px solid #ccc;padding:4px 8px;margin-top:6px}
+.pv{position:absolute;inset:0;z-index:35;background:#fff;display:none;grid-template-columns:250px minmax(0,1fr)}
+.pv.on{display:grid}
+.pv .pl{background:#f3f3f3;border-right:1px solid #d8d8d8;padding:14px;overflow:auto}
+.pv .pl h4{margin:0 0 10px;font-size:20px;font-weight:400}
+.pv .back{background:none;border:0;cursor:pointer;color:#1d6b40;font-size:13px;padding:0 0 10px}
+.pv .big{display:flex;flex-direction:column;align-items:center;gap:4px;border:1px solid #bbb;background:#fff;padding:10px 18px;cursor:pointer;font-size:13px;border-radius:4px}
+.pv .big:hover{background:#e6f0ea}
+.pv label{display:block;font-size:12px;color:#555;margin:12px 0 4px}
+.pv select{width:100%;font-size:14px;padding:6px;border:1px solid #aaa;background:#fff;color:#222}
+.pv .pr{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#dcdcdc;overflow:hidden;padding:12px;gap:10px}
+.page{background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.25);position:relative;overflow:hidden}
+.page .pin{position:absolute;transform-origin:0 0}
+.page table{border-collapse:collapse;table-layout:fixed;font:13px/1.2 "Meiryo","Yu Gothic UI","Noto Sans JP",sans-serif;color:#111}
+.page td{height:20px;padding:0 3px;white-space:nowrap;overflow:hidden;border:1px solid transparent}
+.page td.bd{border-color:#333}
+.pnav{display:flex;align-items:center;gap:10px;font-size:13px;color:#333}
+.pnav button{border:1px solid #999;background:#fff;width:30px;height:28px;cursor:pointer}
+.lock{position:absolute;inset:0;z-index:60;background:rgba(246,244,238,.72);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;backdrop-filter:blur(1.5px)}
+.lock div{background:#fff;border:1px solid #d8ddd6;border-radius:14px;padding:16px 22px;font:700 16px/1.6 "Zen Maru Gothic","Noto Sans JP",sans-serif;color:#1f2a24;box-shadow:0 8px 22px rgba(0,0,0,.12)}
+.lock.off{display:none}
+@media(max-width:600px){.pv{grid-template-columns:minmax(0,1fr)}.pv .pr{display:none}}
+</style>
+    <div class="sim" id="sim">
+     <div class="xtitle">
+      <button class="qa" data-act="save" title="上書き保存 (Ctrl+S)" aria-label="上書き保存"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.4"><path d="M2 2h9l3 3v9H2z"/><path d="M5 2v4h6V2M4.5 14V9.5h7V14"/></svg></button>
+      <button class="qa" data-act="undo" title="元に戻す (Ctrl+Z)" aria-label="元に戻す"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.6"><path d="M5 3 2 6l3 3"/><path d="M2 6h7a4 4 0 0 1 0 8H6"/></svg></button>
+      <button class="qa" data-act="redo" title="やり直し (Ctrl+Y)" aria-label="やり直し"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.6"><path d="m11 3 3 3-3 3"/><path d="M14 6H7a4 4 0 0 0 0 8h3"/></svg></button>
+      <span class="nm" id="bookName">練習用ブック - Excel</span>
+     </div>
+     <div class="xtabs" id="xtabs"></div>
+     <div class="xrib" id="xrib"></div>
+     <div class="xfbar"><div class="namebox" id="nameBox">A1</div><div class="fx">fx</div><div class="fcont" id="fcont"></div></div>
+     <div class="gw" id="gw" tabindex="-1">
+      <div class="gin" id="gin">
+       <table id="grid"></table>
+       <div class="box" id="selbox"></div><div class="box" id="actbox"></div><div class="box" id="clipbox"></div><div class="box" id="refbox"></div><div class="box" id="fillbox"></div><div id="fillh" title="フィルハンドル"></div>
+       <textarea id="ed" class="idle" spellcheck="false" autocomplete="off" aria-label="セルの入力"></textarea>
+      </div>
+     </div>
+     <div class="xsheets"><span>Sheet1</span></div>
+     <div class="xstat"><span id="stMode">準備完了</span><span id="stMsg"></span><span id="stCalc"></span></div>
+     <div class="keyshow" id="keyshow"></div>
+     <div class="toast" id="toast"></div>
+     <div class="menu" id="menu"></div>
+     <div class="dlg" id="dlg"></div>
+     <div class="pv" id="pv"></div>
+     <div class="lock off" id="lock"><div>準備中…</div></div>
+    </div>
+    <p class="simhelp">練習用の Excel です。クリックしてから、キーボードで操作してください。押したキーは画面の下に表示されます。</p>
+   </div>
+  </div>
+ </div>
+</section>
+<style>
+.cheat{max-width:1100px;margin:0 auto;padding:28px max(5vw,16px) 60px}
+.cheat h2{font-size:30px;margin:0 0 6px}
+.cheat>p{color:var(--sub);margin:0 0 18px}
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+.cbox{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.cbox h3{margin:0 0 6px;font-size:17px;color:var(--g)}
+:root[data-theme=dark] .cbox h3{color:#8fd3a8}
+.cbox ul{list-style:none;margin:0;padding:0}
+.cbox li{display:flex;align-items:center;flex-wrap:wrap;gap:4px;padding:6px 0;border-top:1px dashed var(--line);font-size:15px}
+.cbox li:first-child{border-top:0}
+.cbox li em{font-style:normal;margin-left:auto;color:var(--sub);font-size:14px;text-align:right}
+.top3{background:var(--red2);border:1px solid #f1c2b2;border-radius:14px;padding:14px 18px;margin-bottom:16px}
+.top3 b.h{font:900 18px/1.3 "Zen Maru Gothic",sans-serif;color:var(--red);display:block;margin-bottom:6px}
+.top3 div{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:16px}
+</style>
+<section class="view" id="vCheat">
+ <div class="cheat">
+  <h2>キーの早見表</h2>
+  <p>この練習帳で出てきた操作のまとめです。印刷したいときは、<a class="dl" href="excel-renshu-shokyu.xlsx" download="Excel練習ファイル_初級編.xlsx">練習ファイル（Excel練習ファイル_初級編.xlsx）</a>の「早見表」シートを印刷すると A4 1枚に収まります。</p>
+  <div class="top3"><b class="h">まずはこの3つだけ</b><div><span><span class="kc">Ctrl</span><span class="plus">＋</span><span class="kc">Z</span> 元に戻す</span><span><span class="kc">Ctrl</span><span class="plus">＋</span><span class="kc">S</span> 保存</span><span><span class="kc">Ctrl</span><span class="plus">＋</span><span class="kc">C</span> → <span class="kc">Ctrl</span><span class="plus">＋</span><span class="kc">V</span> コピーして貼り付け</span></div></div>
+  <div class="cgrid" id="cgrid"></div>
+ </div>
+</section>
+</main>
+<script>
+{
+
+/* ===== 練習用 Excel エンジン ===== */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const CL=c=>c>=0&&c<26?String.fromCharCode(65+c):'?';
+const AD=(r,c)=>CL(c)+(r+1);
+const colIdx=s=>{let n=0;for(const ch of s)n=n*26+(ch.charCodeAt(0)-64);return n-1};
+function pa(a){const m=/^\$?([A-Z]+)\$?(\d+)$/.exec(a);return m?{r:+m[2]-1,c:colIdx(m[1])}:null}
+function pr(s){const [a,b]=s.split(':');const p=pa(a),q=b?pa(b):p;return{r0:Math.min(p.r,q.r),c0:Math.min(p.c,q.c),r1:Math.max(p.r,q.r),c1:Math.max(p.c,q.c)}}
+function rs(o){const a=AD(o.r0,o.c0),b=AD(o.r1,o.c1);return a===b?a:a+':'+b}
+const K=(r,c)=>r+','+c;
+const sim=$('sim'),gw=$('gw'),gin=$('gin'),grid=$('grid'),ed=$('ed');
+
+const X={rows:30,cols:10,cells:{},colW:[],freeze:false,filter:null,printArea:null,
+ sel:{ar:0,ac:0,fr:0,fc:0,r0:0,c0:0,r1:0,c1:0},mode:'ready',clip:null,undo:[],redo:[],events:[],pref:null,
+ ps:{scale:'none',printer:'home',page:0},hidden:new Set(),cache:new Map(),locked:true,tab:'home',onChange:null,drag:null,pvOpen:false};
+
+function log(t,d){X.events.push(Object.assign({t},d||{}))}
+function changed(){if(X.onChange)X.onChange()}
+let toastT;function toast(m){const t=$('toast');t.textContent=m;t.classList.remove('on');void t.offsetWidth;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2600)}
+
+/* --- セルの値 --- */
+const rawAt=(r,c)=>{const o=X.cells[K(r,c)];return o&&o.v!=null?o.v:''};
+const filled=(r,c)=>rawAt(r,c)!=='';
+function cobj(r,c){const k=K(r,c);return X.cells[k]||(X.cells[k]={v:''})}
+function tidy(r,c){const k=K(r,c),o=X.cells[k];if(o&&o.v===''&&!o.b&&!o.bd&&!o.fmt)delete X.cells[k]}
+function setRaw(r,c,v){cobj(r,c).v=v;tidy(r,c);X.cache.clear()}
+function z2h(s){return s.replace(/[！-～]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0xFEE0)).replace(/　/g,' ')}
+function numP(s){s=String(s).trim();if(/^[+-]?(\d{1,3}(,\d{3})+|\d+)(\.\d+)?$/.test(s)||/^[+-]?\.\d+$/.test(s))return parseFloat(s.replace(/,/g,''));return null}
+const EPOCH=Date.UTC(1899,11,30);
+function dateP(s){s=String(s).trim();let m=/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/.exec(s),y,mo,d,f;
+ if(m){y=+m[1];mo=+m[2];d=+m[3];f='ymd'}else{m=/^(\d{1,2})\/(\d{1,2})$/.exec(s);if(!m)return null;y=2026;mo=+m[1];d=+m[2];f='md'}
+ if(mo<1||mo>12||d<1||d>31)return null;const t=Date.UTC(y,mo-1,d);if(new Date(t).getUTCMonth()!==mo-1)return null;
+ return{d:Math.round((t-EPOCH)/864e5),f,y,mo,dd:d}}
+function serRaw(n,f){const dt=new Date(EPOCH+n*864e5);const y=dt.getUTCFullYear(),m=dt.getUTCMonth()+1,d=dt.getUTCDate();return f==='md'?m+'/'+d:y+'/'+m+'/'+d}
+function lit(s){const n=numP(s);if(n!==null)return n;const d=dateP(s);if(d)return d;return s}
+
+function val(r,c,vis){
+ if(r<0||c<0)return{e:'#REF!'};
+ if(r>=X.rows||c>=X.cols)return null;
+ const k=K(r,c);if(X.cache.has(k))return X.cache.get(k);
+ const s=rawAt(r,c);let v=null;
+ if(s!==''){if(s[0]==='='){vis=vis||new Set();if(vis.has(k))v={e:'#循環'};else{vis.add(k);v=evalF(s.slice(1),vis);vis.delete(k)}}else v=lit(s)}
+ X.cache.set(k,v);return v}
+function tok(s){const t=[];let i=0;
+ while(i<s.length){const ch=s[i],r=s.slice(i);let m;
+  if(ch===' '){i++;continue}
+  if(r.startsWith('#REF!')){t.push({k:'err',v:'#REF!'});i+=5;continue}
+  if((m=/^\d+(\.\d+)?|^\.\d+/.exec(r))){t.push({k:'num',v:parseFloat(m[0])});i+=m[0].length;continue}
+  if((m=/^\$?([A-Z]+)\$?(\d+)/.exec(r))){t.push({k:'ref',r:+m[2]-1,c:colIdx(m[1])});i+=m[0].length;continue}
+  if((m=/^[A-Z][A-Z0-9.]*(?=\()/.exec(r))){t.push({k:'fn',v:m[0]});i+=m[0].length;continue}
+  if('+-*/^(),:'.includes(ch)){t.push({k:'op',v:ch});i++;continue}
+  if(ch==='"'){const j=s.indexOf('"',i+1);if(j<0)throw 0;t.push({k:'str',v:s.slice(i+1,j)});i=j+1;continue}
+  throw 0}
+ return t}
+function toN(v){if(typeof v==='number')return v;if(v===null||v==='')return 0;if(v.d!==undefined)return v.d;if(typeof v==='string'){const n=numP(v);return n===null?undefined:n}return undefined}
+function arith(a,b,o){if(a&&a.e)return a;if(b&&b.e)return b;if((a&&a.rg)||(b&&b.rg))return{e:'#VALUE!'};
+ const x=toN(a),y=toN(b);if(x===undefined||y===undefined)return{e:'#VALUE!'};
+ if(o==='+')return x+y;if(o==='-')return x-y;if(o==='*')return x*y;if(o==='^')return Math.pow(x,y);if(y===0)return{e:'#DIV/0!'};return x/y}
+function call(fn,args,vis){
+ const nums=[];
+ for(const a of args){if(a&&a.e)return a;
+  if(a&&a.rg){const g=a.rg;for(let r=g.r0;r<=g.r1;r++)for(let c=g.c0;c<=g.c1;c++){const v=val(r,c,vis);if(v&&v.e)return v;if(typeof v==='number')nums.push(v);else if(v&&v.d!==undefined)nums.push(v.d)}}
+  else{const n=toN(a);if(n===undefined)return{e:'#VALUE!'};nums.push(n)}}
+ if(fn==='SUM')return nums.reduce((s,x)=>s+x,0);
+ if(fn==='AVERAGE')return nums.length?nums.reduce((s,x)=>s+x,0)/nums.length:{e:'#DIV/0!'};
+ if(fn==='MAX')return nums.length?Math.max(...nums):0;
+ if(fn==='MIN')return nums.length?Math.min(...nums):0;
+ if(fn==='ROUND'){if(args.length<2)return{e:'#VALUE!'};const x=toN(args[0]),n=toN(args[1]);if(x===undefined||n===undefined||args[0].rg||args[1].rg)return{e:'#VALUE!'};const p=Math.pow(10,Math.trunc(n));return Math.sign(x)*Math.round(Math.abs(x)*p+1e-9)/p}
+ return{e:'#NAME?'}}
+function evalF(src,vis){
+ let T;try{T=tok(src)}catch(e){return{e:'#NAME?'}}
+ let i=0;const pk=()=>T[i],nx=()=>T[i++];const isOp=(t,v)=>t&&t.k==='op'&&t.v===v;
+ function expr(){let a=term();while(isOp(pk(),'+')||isOp(pk(),'-')){const o=nx().v;a=arith(a,term(),o)}return a}
+ function term(){let a=un();while(isOp(pk(),'*')||isOp(pk(),'/')){const o=nx().v;a=arith(a,un(),o)}return a}
+ function un(){const t=pk();if(isOp(t,'-')||isOp(t,'+')){nx();const a=un();return t.v==='-'?arith(0,a,'-'):a}return pw()}
+ function pw(){let a=prim();if(isOp(pk(),'^')){nx();a=arith(a,un(),'^')}return a}
+ function prim(){const t=nx();if(!t)throw 0;
+  if(t.k==='num'||t.k==='str')return t.v;
+  if(t.k==='err')return{e:t.v};
+  if(t.k==='ref'){if(isOp(pk(),':')){nx();const u=nx();if(!u)throw 0;if(u.k==='err')return{e:'#REF!'};if(u.k!=='ref')throw 0;return{rg:{r0:Math.min(t.r,u.r),c0:Math.min(t.c,u.c),r1:Math.max(t.r,u.r),c1:Math.max(t.c,u.c)}}}return val(t.r,t.c,vis)}
+  if(t.k==='fn'){nx();const args=[];if(isOp(pk(),')'))nx();else for(;;){args.push(expr());const s=nx();if(!s)throw 0;if(s.v===')')break;if(s.v!==',')throw 0}return call(t.v,args,vis)}
+  if(isOp(t,'(')){const a=expr();if(!isOp(nx(),')'))throw 0;return a}
+  throw 0}
+ try{const v=expr();if(i<T.length)return{e:'#NAME?'};if(v&&v.rg)return{e:'#VALUE!'};return v}catch(e){return{e:'#NAME?'}}}
+
+/* --- 表示 --- */
+const cvs=document.createElement('canvas').getContext('2d');
+function tw(t,b){cvs.font=(b?'bold ':'')+'13px Meiryo,"Yu Gothic UI","Noto Sans JP",sans-serif';return cvs.measureText(String(t)).width}
+function hashes(W){return'#'.repeat(Math.max(1,Math.floor((W-6)/7.4)))}
+function disp(r,c){
+ const v=val(r,c),o=X.cells[K(r,c)]||{},W=X.colW[c]||72,b=!!o.b;
+ if(v===null||v==='')return{t:'',a:'l'};
+ if(v.e)return{t:v.e,a:'c'};
+ if(typeof v==='number'){let t;
+  if(o.fmt==='comma'||o.fmt==='yen'){t=(o.fmt==='yen'?'¥':'')+Math.round(v).toLocaleString('ja-JP')}
+  else if(Number.isInteger(v))t=String(v);
+  else{t=null;for(let d=9;d>=0;d--){const s=String(+v.toFixed(d));if(tw(s,b)<=W-6){t=s;break}}if(t===null)t=String(Math.round(v))}
+  if(tw(t,b)>W-5)t=hashes(W);return{t,a:'r',num:true}}
+ if(v.d!==undefined){let t=v.f==='md'?v.mo+'月'+v.dd+'日':v.y+'/'+v.mo+'/'+v.dd;if(tw(t,b)>W-5)t=hashes(W);return{t,a:'r',num:true}}
+ return{t:String(v),a:'l'}}
+function calcHidden(){X.hidden=new Set();const F=X.filter;if(!F)return;
+ for(let r=F.r0+1;r<=F.r1;r++)for(const c in F.crit){const al=F.crit[c];if(al&&!al.includes(disp(r,+c).t)){X.hidden.add(r);break}}}
+const tdAt=(r,c)=>{const b=grid.tBodies[0];return b&&b.rows[r]?b.rows[r].cells[c+1]:null};
+
+function render(){
+ X.cache.clear();calcHidden();
+ const F=X.filter;let h='<colgroup><col style="width:40px">';
+ for(let c=0;c<X.cols;c++)h+='<col style="width:'+X.colW[c]+'px">';
+ h+='</colgroup><thead><tr><th class="corner" data-corner="1"></th>';
+ for(let c=0;c<X.cols;c++)h+='<th data-col="'+c+'">'+CL(c)+'<div class="rz" data-rz="'+c+'"></div></th>';
+ h+='</tr></thead><tbody>';
+ for(let r=0;r<X.rows;r++){
+  const cls=(X.freeze&&r===0?'frz':'')+(X.hidden.has(r)?' hid':'');
+  const fr=F&&r>F.r0&&r<=F.r1&&Object.keys(F.crit).some(k=>F.crit[k]);
+  h+='<tr class="'+cls+'"><th class="rh'+(fr?' flt':'')+'" data-row="'+r+'">'+(r+1)+'</th>';
+  for(let c=0;c<X.cols;c++){
+   const o=X.cells[K(r,c)]||{},d=disp(r,c);let cl=d.a==='r'?'r':d.a==='c'?'c':'';
+   if(o.b)cl+=' b';if(o.bd)cl+=' bd';
+   if(d.a==='l'&&d.t&&tw(d.t,o.b)>X.colW[c]-6&&c+1<X.cols&&!filled(r,c+1))cl+=' ov';
+   let fb='';if(F&&r===F.r0&&c>=F.c0&&c<=F.c1){fb='<button class="fbtn'+(F.crit[c]?' on':'')+'" data-fb="'+c+'" tabindex="-1">'+(F.crit[c]?'▼':'▼')+'</button>';cl+=' fh'}
+   h+='<td class="'+cl+'"'+(fb?' style="padding-right:20px"':'')+'>'+esc(d.t)+fb+'</td>'}
+  h+='</tr>'}
+ grid.innerHTML=h+'</tbody>';
+ renderSel();status()}
+
+function selR(){const s=X.sel;return{r0:s.r0,c0:s.c0,r1:s.r1,c1:s.c1}}
+function setCell(r,c){r=Math.max(0,Math.min(X.rows-1,r));c=Math.max(0,Math.min(X.cols-1,c));Object.assign(X.sel,{ar:r,ac:c,fr:r,fc:c,r0:r,c0:c,r1:r,c1:c})}
+function extendTo(fr,fc){fr=Math.max(0,Math.min(X.rows-1,fr));fc=Math.max(0,Math.min(X.cols-1,fc));const s=X.sel;Object.assign(s,{fr,fc,r0:Math.min(s.ar,fr),r1:Math.max(s.ar,fr),c0:Math.min(s.ac,fc),c1:Math.max(s.ac,fc)})}
+function setRange(g,ar,ac){Object.assign(X.sel,{ar,ac,r0:g.r0,c0:g.c0,r1:g.r1,c1:g.c1,fr:ar===g.r0?g.r1:g.r0,fc:ac===g.c0?g.c1:g.c0})}
+function rectOf(g){
+ let a=null,b=null;for(let r=g.r0;r<=g.r1&&!a;r++)if(!X.hidden.has(r))a=tdAt(r,g.c0);
+ for(let r=g.r1;r>=g.r0&&!b;r--)if(!X.hidden.has(r))b=tdAt(r,g.c1);
+ if(!a||!b)return null;const G=gin.getBoundingClientRect(),A=a.getBoundingClientRect(),B=b.getBoundingClientRect();
+ return{l:A.left-G.left,t:A.top-G.top,r:B.right-G.left,b:B.bottom-G.top}}
+function putBox(el,g,show){if(!show||!g){el.style.display='none';return}const q=rectOf(g);if(!q){el.style.display='none';return}
+ Object.assign(el.style,{display:'block',left:(q.l-1)+'px',top:(q.t-1)+'px',width:(q.r-q.l+1)+'px',height:(q.b-q.t+1)+'px'});return q}
+function placeBoxes(){
+ const R=selR(),multi=R.r0!==R.r1||R.c0!==R.c1;
+ putBox($('selbox'),R,multi);
+ putBox($('actbox'),{r0:X.sel.ar,c0:X.sel.ac,r1:X.sel.ar,c1:X.sel.ac},true);
+ const q=rectOf(R),fh=$('fillh');
+ const big=R.r1-R.r0>=X.rows-1||R.c1-R.c0>=X.cols-1;
+ if(q&&X.mode==='ready'&&!big){fh.style.display='block';fh.style.left=(q.r-5)+'px';fh.style.top=(q.b-5)+'px'}else fh.style.display='none';
+ putBox($('clipbox'),X.clip,!!X.clip);
+ putBox($('refbox'),X.pref?{r0:Math.min(X.pref.ar,X.pref.fr),c0:Math.min(X.pref.ac,X.pref.fc),r1:Math.max(X.pref.ar,X.pref.fr),c1:Math.max(X.pref.ac,X.pref.fc)}:null,!!X.pref);
+ edPlace()}
+function renderSel(){
+ grid.querySelectorAll('.insel,.act,.hsel').forEach(e=>e.classList.remove('insel','act','hsel'));
+ const R=selR();
+ for(let r=R.r0;r<=R.r1;r++){if(X.hidden.has(r))continue;const tr=grid.tBodies[0].rows[r];if(!tr)continue;tr.cells[0].classList.add('hsel');for(let c=R.c0;c<=R.c1;c++)tr.cells[c+1].classList.add(r===X.sel.ar&&c===X.sel.ac?'act':'insel')}
+ const hr=grid.tHead.rows[0];for(let c=R.c0;c<=R.c1;c++)hr.cells[c+1].classList.add('hsel');
+ placeBoxes();fbar();status();const bb=document.querySelector('#xrib [data-act=bold]');if(bb)bb.classList.toggle('on',!!(X.cells[K(X.sel.ar,X.sel.ac)]||{}).b)}
+function fbar(){$('nameBox').textContent=AD(X.sel.ar,X.sel.ac);$('fcont').textContent=X.mode!=='ready'?ed.value:rawAt(X.sel.ar,X.sel.ac)}
+function status(){
+ $('stMode').textContent=X.pref?'参照':X.mode==='enter'?'入力':X.mode==='edit'?'編集':'準備完了';
+ const F=X.filter;let msg='';
+ if(F&&Object.keys(F.crit).some(k=>F.crit[k])){const tot=F.r1-F.r0;let shown=0;for(let r=F.r0+1;r<=F.r1;r++)if(!X.hidden.has(r))shown++;msg=tot+' レコード中 '+shown+' 個が見つかりました'}
+ else if(X.clip&&X.mode==='ready')msg='貼り付け先を選んで Enter または Ctrl＋V';
+ $('stMsg').textContent=msg;
+ const R=selR();let cnt=0,n=0,sum=0;
+ if(R.r0!==R.r1||R.c0!==R.c1){for(let r=R.r0;r<=R.r1;r++){if(X.hidden.has(r))continue;for(let c=R.c0;c<=R.c1;c++){if(!filled(r,c))continue;cnt++;const v=val(r,c);if(typeof v==='number'){n++;sum+=v}}}}
+ const f=x=>(+x.toFixed(4)).toLocaleString('ja-JP',{maximumFractionDigits:4});
+ $('stCalc').textContent=cnt?(n?'平均: '+f(sum/n)+'　':'')+'データの個数: '+cnt+(n?'　合計: '+f(sum):''):''}
+function ensureVis(r,c){
+ const td=tdAt(r,c);if(!td||X.hidden.has(r))return;const G=gw.getBoundingClientRect(),T=td.getBoundingClientRect();
+ const top=G.top+23+(X.freeze&&r>0?24:0),bot=G.top+gw.clientHeight,left=G.left+41,right=G.left+gw.clientWidth;
+ if(T.top<top)gw.scrollTop-=top-T.top;else if(T.bottom>bot)gw.scrollTop+=T.bottom-bot+2;
+ if(T.left<left)gw.scrollLeft-=left-T.left;else if(T.right>right)gw.scrollLeft+=T.right-right+2}
+
+/* --- 入力（エディタ） --- */
+function edPlace(){const td=tdAt(X.sel.ar,X.sel.ac);if(!td||X.hidden.has(X.sel.ar))return;const G=gin.getBoundingClientRect(),T=td.getBoundingClientRect();
+ ed.style.left=(T.left-G.left-1)+'px';ed.style.top=(T.top-G.top-1)+'px';ed.style.height=(T.height+2)+'px';
+ if(X.mode!=='ready')ed.style.width=Math.max(T.width+2,tw(ed.value)+16)+'px'}
+function focusEd(){if(document.activeElement!==ed)ed.focus({preventScroll:true})}
+function startEdit(kind,init){X.mode=kind;ed.classList.remove('idle');if(init!==undefined)ed.value=init;X.pref=null;edPlace();focusEd();
+ if(init!==undefined){const L=ed.value.length;ed.setSelectionRange(L,L)}placeBoxes();fbar();status()}
+function norm(v){v=v.replace(/[\r\n]+$/,'');const h=z2h(v);
+ if(h.trim()[0]==='='){let f=h.trim().toUpperCase();const o=(f.match(/\(/g)||[]).length,cl=(f.match(/\)/g)||[]).length;if(o>cl)f+=')'.repeat(o-cl);return{v:f}}
+ const ht=h.trim();if(numP(ht)!==null)return{v:ht,comma:/,/.test(ht)};if(dateP(ht))return{v:ht};return{v:v.trim()}}
+function commit(dr,dc){
+ if(X.mode==='ready')return;const r=X.sel.ar,c=X.sel.ac,n=norm(ed.value),old=rawAt(r,c);
+ X.mode='ready';X.pref=null;ed.value='';ed.classList.add('idle');
+ if(n.v!==old){pushU();setRaw(r,c,n.v);if(n.comma)cobj(r,c).fmt='comma';X.clip=null;log('commit',{a:AD(r,c),v:n.v})}
+ if(dr||dc){let nr=r,nc=c;if(dr)nr=stepRow(r,dr);if(dc)nc=Math.max(0,Math.min(X.cols-1,c+dc));setCell(nr,nc)}
+ render();if(dr||dc)ensureVis(X.sel.ar,X.sel.ac);placeBoxes();changed()}
+function cancelEdit(){X.mode='ready';X.pref=null;ed.value='';ed.classList.add('idle');log('escCancel');renderSel();changed()}
+function pointable(){if(X.mode==='ready')return false;const v=ed.value;if(v.trim()[0]!=='='&&v.trim()[0]!=='＝')return false;if(X.pref)return true;
+ const p=ed.selectionStart;if(p!==ed.selectionEnd)return false;const ch=v.slice(0,p).trimEnd().slice(-1);return'=＝+-*/^(,:＋－＊／（，'.includes(ch)}
+function prefApply(){const p=X.pref,g={r0:Math.min(p.ar,p.fr),c0:Math.min(p.ac,p.fc),r1:Math.max(p.ar,p.fr),c1:Math.max(p.ac,p.fc)},s=rs(g),v=ed.value;
+ ed.value=v.slice(0,p.start)+s+v.slice(p.end);p.end=p.start+s.length;ed.setSelectionRange(p.end,p.end);edPlace();placeBoxes();fbar();status()}
+function prefStart(r,c){const p=ed.selectionStart;X.pref={start:p,end:p,ar:r,ac:c,fr:r,fc:c};prefApply()}
+function prefMove(dr,dc,sh){if(!X.pref){prefStart(Math.max(0,Math.min(X.rows-1,X.sel.ar+dr)),Math.max(0,Math.min(X.cols-1,X.sel.ac+dc)));return}
+ const p=X.pref;const cl=(v,m)=>Math.max(0,Math.min(m-1,v));
+ if(sh){p.fr=cl(p.fr+dr,X.rows);p.fc=cl(p.fc+dc,X.cols)}else{p.ar=p.fr=cl(p.fr+dr,X.rows);p.ac=p.fc=cl(p.fc+dc,X.cols)}prefApply()}
+
+/* --- 移動・選択 --- */
+function stepRow(r,dr){let n=r;for(;;){const t=n+dr;if(t<0||t>=X.rows)return n;n=t;if(!X.hidden.has(n))return n}}
+function jump(r,c,dr,dc){const inb=(a,b)=>a>=0&&b>=0&&a<X.rows&&b<X.cols;let nr=r+dr,nc=c+dc;if(!inb(nr,nc))return[r,c];
+ if(filled(r,c)&&filled(nr,nc)){while(inb(nr+dr,nc+dc)&&filled(nr+dr,nc+dc)){nr+=dr;nc+=dc}return[nr,nc]}
+ while(!filled(nr,nc)){if(!inb(nr+dr,nc+dc))return[nr,nc];nr+=dr;nc+=dc}return[nr,nc]}
+function region(r,c){let r0=r,r1=r,c0=c,c1=c,ch=true;const f=(a,b)=>a>=0&&b>=0&&a<X.rows&&b<X.cols&&filled(a,b);
+ while(ch){ch=false;
+  for(let cc=c0-1;cc<=c1+1&&r0>0;cc++)if(f(r0-1,cc)){r0--;ch=true;break}
+  for(let cc=c0-1;cc<=c1+1&&r1<X.rows-1;cc++)if(f(r1+1,cc)){r1++;ch=true;break}
+  for(let rr=r0-1;rr<=r1+1&&c0>0;rr++)if(f(rr,c0-1)){c0--;ch=true;break}
+  for(let rr=r0-1;rr<=r1+1&&c1<X.cols-1;rr++)if(f(rr,c1+1)){c1++;ch=true;break}}
+ return{r0,c0,r1,c1}}
+const sameR=(a,b)=>a.r0===b.r0&&a.c0===b.c0&&a.r1===b.r1&&a.c1===b.c1;
+function selAll(){const s=X.sel,G=region(s.ar,s.ac),R=selR(),all={r0:0,c0:0,r1:X.rows-1,c1:X.cols-1};
+ const lone=!filled(s.ar,s.ac)&&sameR(G,{r0:s.ar,c0:s.ac,r1:s.ar,c1:s.ac});
+ setRange(lone||sameR(R,G)?all:G,s.ar,s.ac);log('selectAll',{r:rs(selR())});renderSel();changed()}
+function afterMove(t){ensureVis(X.sel.fr,X.sel.fc);renderSel();log(t);changed()}
+
+/* --- 元に戻す --- */
+function snap(){return JSON.stringify({cells:X.cells,colW:X.colW,filter:X.filter,printArea:X.printArea})}
+function pushU(){X.undo.push(snap());if(X.undo.length>100)X.undo.shift();X.redo=[]}
+function restore(s){const o=JSON.parse(s);X.cells=o.cells;X.colW=o.colW;X.filter=o.filter;X.printArea=o.printArea;X.cache.clear()}
+function undo(){if(X.mode!=='ready')cancelEdit();if(!X.undo.length){toast('これ以上は戻せません');return}X.redo.push(snap());restore(X.undo.pop());X.clip=null;log('undo');render();changed()}
+function redo(){if(X.mode!=='ready')commit(0,0);if(!X.redo.length){toast('やり直す操作がありません');return}X.undo.push(snap());restore(X.redo.pop());X.clip=null;log('redo');render();changed()}
+
+/* --- 編集の操作 --- */
+function clearSel(){const R=selR();let any=false;for(let r=R.r0;r<=R.r1;r++)for(let c=R.c0;c<=R.c1;c++)if(filled(r,c))any=true;
+ if(any){pushU();for(let r=R.r0;r<=R.r1;r++)for(let c=R.c0;c<=R.c1;c++)if(X.cells[K(r,c)]){X.cells[K(r,c)].v='';tidy(r,c)}}
+ log('delete',{r:rs(R)});render();changed()}
+function copySel(cut){const R=selR();if(R.r1-R.r0>=X.rows-1&&R.c1-R.c0>=X.cols-1&&cut){toast('ここでは表全体の切り取りはできません');return}
+ const cells=[];for(let r=R.r0;r<=R.r1;r++){const row=[];for(let c=R.c0;c<=R.c1;c++)row.push(JSON.parse(JSON.stringify(X.cells[K(r,c)]||{v:''})));cells.push(row)}
+ X.clip=Object.assign({},R,{cells,cut:!!cut});log(cut?'cut':'copy',{r:rs(R)});renderSel();changed()}
+const refRe=/(\$?)([A-Z]+)(\$?)(\d+)/g;
+function fixRef(f){return f.replace(/#REF!:\$?[A-Z]+\$?\d+|\$?[A-Z]+\$?\d+:#REF!|#REF!:#REF!/g,'#REF!')}
+function shiftF(f,dr,dc){return fixRef(f.replace(refRe,(m,a,col,b,row)=>{let c=colIdx(col),r=+row-1;if(!a)c+=dc;if(!b)r+=dr;if(c<0||r<0||c>25)return'#REF!';return a+CL(c)+b+(r+1)}))}
+function valRaw(r,c){const v=val(r,c);if(v===null)return'';if(typeof v==='number')return String(+v.toFixed(10));if(v.e)return v.e;if(v.d!==undefined)return serRaw(v.d,v.f);return String(v)}
+function paste(vo){
+ if(X.mode!=='ready')commit(0,0);
+ if(!X.clip){toast('先に Ctrl＋C でコピーしてください');return}
+ const C=X.clip,h=C.r1-C.r0+1,w=C.c1-C.c0+1,R=selR(),sh=R.r1-R.r0+1,sw=R.c1-R.c0+1;let th=h,tw2=w;
+ if(!C.cut&&sh%h===0&&sw%w===0&&(sh>h||sw>w)){th=sh;tw2=sw}
+ const tr=R.r0,tc=R.c0;if(tr+th>X.rows||tc+tw2>X.cols){toast('ここには貼り付けられません');return}
+ X.cache.clear();const vals=C.cells.map((row,i)=>row.map((o,j)=>valRaw(C.r0+i,C.c0+j)));
+ pushU();
+ if(C.cut)for(let r=C.r0;r<=C.r1;r++)for(let c=C.c0;c<=C.c1;c++)delete X.cells[K(r,c)];
+ for(let i=0;i<th;i++)for(let j=0;j<tw2;j++){const so=C.cells[i%h][j%w],r=tr+i,c=tc+j;
+  if(vo){cobj(r,c).v=vals[i%h][j%w];tidy(r,c)}
+  else{const o=JSON.parse(JSON.stringify(so));if(o.v&&o.v[0]==='='&&!C.cut)o.v=shiftF(o.v,r-(C.r0+i%h),c-(C.c0+j%w));X.cells[K(r,c)]=o;tidy(r,c)}}
+ X.cache.clear();if(C.cut)X.clip=null;
+ setRange({r0:tr,c0:tc,r1:tr+th-1,c1:tc+tw2-1},tr,tc);log(vo?'pasteValues':'paste',{r:rs(selR())});render();changed()}
+function eachSel(fn){const R=selR();for(let r=R.r0;r<=R.r1;r++)for(let c=R.c0;c<=R.c1;c++)fn(r,c)}
+function bold(){if(X.mode!=='ready')commit(0,0);const on=!(X.cells[K(X.sel.ar,X.sel.ac)]||{}).b;pushU();eachSel((r,c)=>{cobj(r,c).b=on;tidy(r,c)});log('bold',{on});render();changed()}
+function border(on){if(X.mode!=='ready')commit(0,0);pushU();eachSel((r,c)=>{cobj(r,c).bd=on;tidy(r,c)});log('border',{on});render();changed()}
+function setFmt(f){if(X.mode!=='ready')commit(0,0);pushU();eachSel((r,c)=>{cobj(r,c).fmt=f;tidy(r,c)});log('fmt',{f});render();changed()}
+function adjRows(f,at,d){return fixRef(f.replace(/(\$?[A-Z]+\$?\d+)(?::(\$?[A-Z]+\$?\d+))?/g,(m,a,b)=>{
+ const P=s=>{const x=/^(\$?)([A-Z]+)(\$?)(\d+)$/.exec(s);return{a:x[1],col:x[2],b:x[3],r:+x[4]-1}};const W=p=>p.a+p.col+p.b+(p.r+1);
+ const p=P(a);if(!b){if(d>0){if(p.r>=at)p.r++}else{if(p.r===at)return'#REF!';if(p.r>at)p.r--}return W(p)}
+ const q=P(b);if(d>0){if(p.r>=at)p.r++;if(q.r>=at)q.r++}else{if(p.r===at&&q.r===at)return'#REF!';if(p.r>at)p.r--;if(q.r>=at)q.r--}return W(p)+':'+W(q)}))}
+function rowOp(R,d){if(X.mode!=='ready')commit(0,0);pushU();const nc={};
+ for(const k in X.cells){const [r,c]=k.split(',').map(Number),o=X.cells[k];
+  if(d>0){if(r>=R){if(r+1<X.rows)nc[K(r+1,c)]=o}else nc[k]=o}else{if(r===R)continue;if(r>R)nc[K(r-1,c)]=o;else nc[k]=o}}
+ for(const k in nc){const o=nc[k];if(o.v&&o.v[0]==='=')o.v=adjRows(o.v,R,d)}
+ X.cells=nc;X.cache.clear();X.clip=null;setRange({r0:R,c0:0,r1:R,c1:X.cols-1},R,0);log(d>0?'insertRow':'deleteRow',{r:R});render();changed()}
+function autofit(c){pushU();let w=0;for(let r=0;r<X.rows;r++){if(X.hidden.has(r))continue;const o=X.cells[K(r,c)]||{},v=val(r,c);if(v===null)continue;
+ let t;if(typeof v==='number'){t=o.fmt==='comma'||o.fmt==='yen'?(o.fmt==='yen'?'¥':'')+Math.round(v).toLocaleString('ja-JP'):String(+v.toFixed(9))}else if(v&&v.d!==undefined)t=v.f==='md'?v.mo+'月'+v.dd+'日':v.y+'/'+v.mo+'/'+v.dd;else if(v.e)t=v.e;else t=String(v);
+ w=Math.max(w,tw(t,o.b)+(X.filter&&r===X.filter.r0?24:12))}
+ X.colW[c]=w?Math.ceil(Math.max(28,w)):72;log('autofit',{c});render();changed()}
+
+/* --- オートフィル --- */
+const LISTS=[['日','月','火','水','木','金','土'],['日曜日','月曜日','火曜日','水曜日','木曜日','金曜日','土曜日'],['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月']];
+function nextOne(s,k){
+ for(const L of LISTS){const i=L.indexOf(s);if(i>=0)return L[(i+k)%L.length]}
+ const m=/^(.*?)(\d+)([^\d]*)$/.exec(s);if(m&&m[1]+m[3]!=='')return m[1]+(+m[2]+k)+m[3];return s}
+function series(raws,count){
+ const L=raws.length,out=[];
+ if(raws.every(s=>s!==''&&s[0]!=='='&&numP(s)!==null)){const a=raws.map(numP);const st=L>1?(a[L-1]-a[0])/(L-1):0;for(let k=1;k<=count;k++)out.push(L>1?String(+(a[L-1]+st*k).toFixed(10)):raws[(k-1)%L]);return out}
+ if(raws.every(s=>dateP(s))){const d=raws.map(s=>dateP(s).d),f=dateP(raws[0]).f;const st=L>1?(d[L-1]-d[0])/(L-1):1;for(let k=1;k<=count;k++)out.push(serRaw(d[L-1]+st*k,f));return out}
+ for(let k=1;k<=count;k++){const i=(L-1+k)%L,cyc=Math.floor((L-1+k)/L),s=raws[i];out.push(s===''||s[0]==='='?s:(L===1?nextOne(s,k):nextOne(s,cyc)))}
+ return out}
+function doFill(tr,tc){
+ const R=selR();if(X.mode!=='ready')commit(0,0);
+ if(tr>R.r1){pushU();for(let c=R.c0;c<=R.c1;c++){const src=[];for(let r=R.r0;r<=R.r1;r++)src.push(rawAt(r,c));const n=tr-R.r1,out=series(src,n),L=src.length;
+   for(let k=1;k<=n;k++){const sr=R.r0+((L-1+k)%L),r=R.r1+k,so=X.cells[K(sr,c)]||{};const o={v:out[k-1]};if(o.v&&o.v[0]==='=')o.v=shiftF(so.v,r-sr,0);if(so.b)o.b=1;if(so.bd)o.bd=1;if(so.fmt)o.fmt=so.fmt;X.cells[K(r,c)]=o;tidy(r,c)}}
+  setRange({r0:R.r0,c0:R.c0,r1:tr,c1:R.c1},X.sel.ar,X.sel.ac)}
+ else if(tc>R.c1){pushU();for(let r=R.r0;r<=R.r1;r++){const src=[];for(let c=R.c0;c<=R.c1;c++)src.push(rawAt(r,c));const n=tc-R.c1,out=series(src,n),L=src.length;
+   for(let k=1;k<=n;k++){const sc=R.c0+((L-1+k)%L),c=R.c1+k,so=X.cells[K(r,sc)]||{};const o={v:out[k-1]};if(o.v&&o.v[0]==='=')o.v=shiftF(so.v,0,c-sc);if(so.b)o.b=1;if(so.bd)o.bd=1;if(so.fmt)o.fmt=so.fmt;X.cells[K(r,c)]=o;tidy(r,c)}}
+  setRange({r0:R.r0,c0:R.c0,r1:R.r1,c1:tc},X.sel.ar,X.sel.ac)}
+ else return;
+ X.cache.clear();log('fill',{r:rs(selR())});render();changed()}
+
+/* --- オートSUM --- */
+function isNumCell(r,c){const v=val(r,c);return typeof v==='number'}
+function autoSum(fn){
+ if(X.mode!=='ready')commit(0,0);const R=selR();
+ if(R.r1>R.r0&&R.c0===R.c1&&R.r1+1<X.rows){pushU();setRaw(R.r1+1,R.c0,'='+fn+'('+rs(R)+')');setCell(R.r1+1,R.c0);log('autosum',{fn});render();changed();return}
+ const r=X.sel.ar,c=X.sel.ac;let g=null,rr=r-1;while(rr>=0&&isNumCell(rr,c))rr--;if(rr<r-1)g={r0:rr+1,c0:c,r1:r-1,c1:c};
+ if(!g){let cc=c-1;while(cc>=0&&isNumCell(r,cc))cc--;if(cc<c-1)g={r0:r,c0:cc+1,r1:r,c1:c-1}}
+ setCell(r,c);renderSel();
+ if(g){startEdit('enter','='+fn+'('+rs(g)+')');const st=fn.length+2;X.pref={start:st,end:st+rs(g).length,ar:g.r0,ac:g.c0,fr:g.r1,fc:g.c1};ed.setSelectionRange(st,st+rs(g).length)}
+ else startEdit('enter','='+fn+'(');
+ log('autosumStart',{fn});placeBoxes();status();changed()}
+
+/* --- 並べ替え・フィルター・検索 --- */
+function rank(v){if(v===null||v==='')return 3;if(typeof v==='number'||v.d!==undefined)return 0;if(v.e)return 2;return 1}
+function sortData(dir){
+ if(X.mode!=='ready')commit(0,0);const s=X.sel,Rs=selR();let G=X.filter?{r0:X.filter.r0,c0:X.filter.c0,r1:X.filter.r1,c1:X.filter.c1}:region(s.ar,s.ac);
+ if(s.ar<G.r0||s.ar>G.r1||s.ac<G.c0||s.ac>G.c1)G=region(s.ar,s.ac);
+ if(G.r1===G.r0){toast('表の中のセルを1つ選んでから押してください');return}
+ let hdr=true;for(let c=G.c0;c<=G.c1;c++){const v=val(G.r0,c);if(v===null||typeof v!=='string'){hdr=false;break}}
+ const st=hdr?G.r0+1:G.r0,rows=[];
+ for(let r=st;r<=G.r1;r++){const cs=[];for(let c=G.c0;c<=G.c1;c++)cs.push(X.cells[K(r,c)]);rows.push({cs,v:val(r,s.ac)})}
+ const sg=dir==='asc'?1:-1;
+ rows.sort((a,b)=>{const ra=rank(a.v),rb=rank(b.v);if(ra===3||rb===3)return ra-rb;if(ra!==rb)return(ra-rb)*sg;
+  if(ra===0){return(toN(a.v)-toN(b.v))*sg}return String(a.v.e||a.v).localeCompare(String(b.v.e||b.v),'ja')*sg});
+ pushU();rows.forEach((o,i)=>{for(let c=G.c0;c<=G.c1;c++){const x=o.cs[c-G.c0];if(x)X.cells[K(st+i,c)]=x;else delete X.cells[K(st+i,c)]}});
+ X.cache.clear();
+ if(Rs.r1>Rs.r0&&Rs.c0===Rs.c1)toast('となりの列も一緒に、表全体を行ごと並べ替えました');
+ log('sort',{c:s.ac,dir});render();changed()}
+function toggleFilter(){
+ if(X.mode!=='ready')commit(0,0);
+ if(X.filter){pushU();X.filter=null;log('filterOff');render();changed();return}
+ const G=region(X.sel.ar,X.sel.ac);if(G.r0===G.r1){toast('表の中のセルを選んでから押してください');return}
+ pushU();X.filter=Object.assign({},G,{crit:{}});log('filterOn');render();changed()}
+
+/* --- 印刷 --- */
+function usedRange(){let g=null;for(const k in X.cells){const o=X.cells[k];if(o.v===''&&!o.bd)continue;const [r,c]=k.split(',').map(Number);if(!g)g={r0:r,c0:c,r1:r,c1:c};else{g.r0=Math.min(g.r0,r);g.c0=Math.min(g.c0,c);g.r1=Math.max(g.r1,r);g.c1=Math.max(g.c1,c)}}return g||{r0:0,c0:0,r1:0,c1:0}}
+function paginate(){
+ const A=X.printArea||usedRange(),rows=[];for(let r=A.r0;r<=A.r1;r++)if(!X.hidden.has(r))rows.push(r);
+ const ws=[];for(let c=A.c0;c<=A.c1;c++)ws.push(X.colW[c]);const totW=ws.reduce((a,b)=>a+b,0),PW=680,PR=48;
+ let s=1;const m=X.ps.scale;if(m==='sheet')s=Math.min(1,PW/totW,PR/Math.max(1,rows.length));if(m==='cols')s=Math.min(1,PW/totW);if(m==='rows')s=Math.min(1,PR/Math.max(1,rows.length));
+ const cg=[];let cur=[],w=0;ws.forEach((x,i)=>{if(cur.length&&(w+x)*s>PW+0.5){cg.push(cur);cur=[];w=0}cur.push(A.c0+i);w+=x});if(cur.length)cg.push(cur);
+ const per=Math.max(1,Math.floor(PR/s+1e-6)),rg=[];for(let i=0;i<rows.length;i+=per)rg.push(rows.slice(i,i+per));if(!rg.length)rg.push([]);
+ const pages=[];for(const c of cg)for(const r of rg)pages.push({rows:r,cols:c});return{pages,s}}
+
+/* --- 印刷画面 --- */
+const pv=$('pv');
+function openPrint(){if(X.mode!=='ready')commit(0,0);closeMenus();X.ps.page=0;X.pvOpen=true;pv.classList.add('on');renderPV();log('printOpen',{area:X.printArea?rs(X.printArea):null,pages:paginate().pages.length});changed();setTimeout(()=>{const b=pv.querySelector('.big');if(b)b.focus()},30)}
+function closePrint(){X.pvOpen=false;pv.classList.remove('on');pv.innerHTML='';focusEd()}
+function renderPV(){
+ const P=paginate(),n=P.pages.length;if(X.ps.page>=n)X.ps.page=n-1;const pg=P.pages[X.ps.page];
+ const sc={none:'拡大縮小なし',sheet:'シートを1ページに印刷',cols:'すべての列を1ページに印刷',rows:'すべての行を1ページに印刷'};
+ let h='<div class="pl"><button class="back" data-pv="close">← 戻る（Esc）</button><h4>印刷</h4>'+
+ '<button class="big" data-pv="print"><svg width="34" height="30" viewBox="0 0 34 30" fill="none" stroke="#1d6b40" stroke-width="1.8"><rect x="8" y="2" width="18" height="8"/><rect x="2" y="10" width="30" height="12" rx="2"/><rect x="8" y="17" width="18" height="11" fill="#fff"/></svg>印刷</button>'+
+ '<label for="pvPrinter">プリンター</label><select id="pvPrinter"><option value="home"'+(X.ps.printer==='home'?' selected':'')+'>リビングのプリンター</option><option value="pdf"'+(X.ps.printer==='pdf'?' selected':'')+'>Microsoft Print to PDF</option></select>'+
+ '<label>設定</label><select disabled><option>作業中のシートを印刷</option></select>'+
+ '<label for="pvScale">拡大縮小</label><select id="pvScale">'+Object.keys(sc).map(k=>'<option value="'+k+'"'+(X.ps.scale===k?' selected':'')+'>'+sc[k]+'</option>').join('')+'</select>'+
+ (X.printArea?'<p style="font-size:12px;color:#555;margin-top:12px">印刷範囲：'+rs(X.printArea)+'</p>':'')+'</div>';
+ h+='<div class="pr" id="pvR"><div class="page" id="pvPage"></div><div class="pnav"><button data-pv="prev" aria-label="前のページ">◀</button><span>'+(X.ps.page+1)+' / '+n+' ページ</span><button data-pv="next" aria-label="次のページ">▶</button></div></div>';
+ pv.innerHTML=h;
+ const R=$('pvR'),k=Math.min((R.clientWidth-30)/794,(R.clientHeight-70)/1123)||0.3,page=$('pvPage');
+ page.style.width=794*k+'px';page.style.height=1123*k+'px';
+ let t='<table><colgroup>'+pg.cols.map(c=>'<col style="width:'+X.colW[c]+'px">').join('')+'</colgroup>';
+ for(const r of pg.rows){t+='<tr>';for(const c of pg.cols){const o=X.cells[K(r,c)]||{},d=disp(r,c);t+='<td class="'+(o.bd?'bd':'')+'" style="text-align:'+(d.a==='r'?'right':d.a==='c'?'center':'left')+(o.b?';font-weight:700':'')+'">'+esc(d.t)+'</td>'}t+='</tr>'}
+ page.innerHTML='<div class="pin" style="left:'+57*k+'px;top:'+57*k+'px;transform:scale('+(k*P.s)+')">'+t+'</table></div>';
+ $('pvScale').onchange=e=>{X.ps.scale=e.target.value;X.ps.page=0;renderPV();log('printScale',{v:X.ps.scale,pages:paginate().pages.length});changed()};
+ $('pvPrinter').onchange=e=>{X.ps.printer=e.target.value;log('printer',{v:X.ps.printer});changed()}}
+pv.addEventListener('click',e=>{const b=e.target.closest('[data-pv]');if(!b)return;const a=b.dataset.pv,n=paginate().pages.length;
+ if(a==='close')closePrint();
+ if(a==='prev'&&X.ps.page>0){X.ps.page--;renderPV()}
+ if(a==='next'&&X.ps.page<n-1){X.ps.page++;renderPV()}
+ if(a==='print'){if(X.ps.printer==='pdf')saveDlg();else{log('printDo');closePrint();toast('印刷しました（練習なので、実際には印刷されません）');changed()}}});
+pv.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();closePrint()}});
+function saveDlg(){const d=$('dlg');d.innerHTML='<div class="dh">印刷結果を名前を付けて保存<button data-d="x" aria-label="閉じる">×</button></div><div class="db" style="width:320px"><label for="pdfName" style="display:block">ファイル名</label><input type="text" id="pdfName" value="経費一覧"><div style="font-size:12px;color:#666;margin-top:4px">ファイルの種類：PDF ドキュメント (*.pdf)</div><div class="row"><button class="pri" data-d="ok">保存</button><button data-d="x">キャンセル</button></div></div>';
+ d.style.left='50%';d.style.top='120px';d.style.transform='translateX(-50%)';d.style.zIndex=50;d.classList.add('on');
+ d.onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;d.classList.remove('on');d.style.zIndex='';if(b.dataset.d==='ok'){log('pdf');closePrint();toast('PDFを保存しました（練習なので、実際のファイルは作られません）');changed()}};
+ setTimeout(()=>$('pdfName').focus(),20)}
+
+/* --- メニュー・ダイアログ --- */
+const menu=$('menu'),dlg=$('dlg');
+function closeMenus(){menu.classList.remove('on');if(!dlg.dataset.keep){dlg.classList.remove('on')}}
+function simXY(cx,cy){const S=sim.getBoundingClientRect();return{x:cx-S.left,y:cy-S.top}}
+function showMenu(items,x,y){
+ menu.innerHTML=items.map(it=>it==='-'?'<hr>':it.pops?'<div class="lbl">貼り付けのオプション:</div><div class="pops">'+it.pops.map(p=>'<button data-m="'+p[0]+'" title="'+p[2]+'"><b>'+p[1]+'</b>'+p[2]+'</button>').join('')+'</div>':'<button data-m="'+it[0]+'"><span class="mi">'+(it[2]||'')+'</span>'+it[1]+'</button>').join('');
+ menu.classList.add('on');const S=sim.getBoundingClientRect();const w=menu.offsetWidth,h=menu.offsetHeight;
+ menu.style.left=Math.max(4,Math.min(x,S.width-w-6))+'px';menu.style.top=Math.max(4,Math.min(y,S.height-h-6))+'px'}
+menu.addEventListener('mousedown',e=>e.preventDefault());
+menu.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;menu.classList.remove('on');act(b.dataset.m)});
+function fmtDlg(){if(X.mode!=='ready')commit(0,0);const cur=(X.cells[K(X.sel.ar,X.sel.ac)]||{}).fmt||'';
+ dlg.innerHTML='<div class="dh">セルの書式設定<button data-d="x" aria-label="閉じる">×</button></div><div class="db" style="width:300px"><div style="font-weight:700;margin-bottom:4px">表示形式</div>'+
+ [['','標準'],['comma','数値（桁区切り（,）を使用する）'],['yen','通貨（¥）']].map(o=>'<label><input type="radio" name="fm" value="'+o[0]+'"'+(cur===o[0]?' checked':'')+'>'+o[1]+'</label>').join('')+
+ '<div class="row"><button class="pri" data-d="ok">OK</button><button data-d="x">キャンセル</button></div></div>';
+ Object.assign(dlg.style,{left:'50%',top:'110px',transform:'translateX(-50%)'});dlg.classList.add('on');dlg.dataset.keep='';
+ dlg.onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;if(b.dataset.d==='ok'){const v=dlg.querySelector('input[name=fm]:checked');dlg.classList.remove('on');if(v)setFmt(v.value)}else dlg.classList.remove('on');focusEd()};
+ log('fmtDlg')}
+function openFind(){
+ if(X.mode!=='ready')commit(0,0);
+ dlg.innerHTML='<div class="dh">検索と置換<button data-d="x" aria-label="閉じる">×</button></div><div class="db" style="width:300px"><label for="fq" style="display:block;margin-bottom:4px">検索する文字列：</label><input type="text" id="fq" autocomplete="off"><div id="fmsg" style="font-size:12px;color:#b03a1a;min-height:18px;margin-top:4px"></div><div class="row"><button class="pri" data-d="next">次を検索</button><button data-d="x">閉じる</button></div></div>';
+ Object.assign(dlg.style,{left:'auto',right:'16px',top:'150px',transform:'none'});dlg.classList.add('on');dlg.dataset.keep='1';
+ const q=$('fq');q.value=X.lastFind||'';setTimeout(()=>{q.focus();q.select()},20);
+ q.onkeydown=e=>{showKeys(e);if(e.isComposing||e.keyCode===229)return;if(e.key==='Enter'){e.preventDefault();findNext(q.value)}if(e.key==='Escape'){e.preventDefault();closeFind()}};
+ dlg.onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;if(b.dataset.d==='next')findNext(q.value);else closeFind()};
+ log('findOpen');changed()}
+function closeFind(){dlg.classList.remove('on');dlg.dataset.keep='';focusEd()}
+function findNext(q){X.lastFind=q;const nq=q.replace(/[\s　]/g,'');const m=$('fmsg');if(!nq)return;const tot=X.rows*X.cols,st=X.sel.ar*X.cols+X.sel.ac;
+ for(let i=1;i<=tot;i++){const idx=(st+i)%tot,r=Math.floor(idx/X.cols),c=idx%X.cols;if(X.hidden.has(r))continue;
+  if(disp(r,c).t.replace(/[\s　]/g,'').includes(nq)){setCell(r,c);ensureVis(r,c);renderSel();if(m)m.textContent='';log('findNext',{a:AD(r,c)});changed();return}}
+ if(m)m.textContent='検索対象が見つかりません。'}
+function filterPop(c,btn){
+ const F=X.filter;if(!F)return;const set=new Set();for(let r=F.r0+1;r<=F.r1;r++)set.add(disp(r,c).t);
+ const vals=[...set].sort((a,b)=>a.localeCompare(b,'ja')),cur=F.crit[c];
+ dlg.innerHTML='<div class="dh">'+esc(disp(F.r0,c).t)+' で絞り込み<button data-d="x" aria-label="閉じる">×</button></div><div class="db" style="width:230px"><label><input type="checkbox" id="fAll"'+(!cur?' checked':'')+'>(すべて選択)</label><div class="flist">'+
+ vals.map(v=>'<label><input type="checkbox" class="fv" value="'+esc(v)+'"'+(!cur||cur.includes(v)?' checked':'')+'>'+(v===''?'(空白セル)':esc(v))+'</label>').join('')+'</div><div class="row"><button class="pri" data-d="ok">OK</button><button data-d="x">キャンセル</button></div></div>';
+ const S=sim.getBoundingClientRect(),B=btn.getBoundingClientRect();Object.assign(dlg.style,{left:Math.max(4,Math.min(B.left-S.left-200,S.width-240))+'px',top:(B.bottom-S.top+4)+'px',right:'auto',transform:'none'});
+ dlg.classList.add('on');dlg.dataset.keep='1';
+ const all=$('fAll'),fvs=[...dlg.querySelectorAll('.fv')];
+ all.onchange=()=>fvs.forEach(x=>x.checked=all.checked);fvs.forEach(x=>x.onchange=()=>{all.checked=fvs.every(y=>y.checked)});
+ dlg.onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;dlg.classList.remove('on');dlg.dataset.keep='';
+  if(b.dataset.d==='ok'){const ch=fvs.filter(x=>x.checked).map(x=>x.value);if(!ch.length){toast('1つ以上チェックを入れてください');return}pushU();X.filter.crit[c]=ch.length===fvs.length?null:ch;if(!X.filter.crit[c])delete X.filter.crit[c];
+   log('filterSet',{c,vals:ch});gw.scrollTop=0;render();changed()}focusEd()}}
+
+/* --- リボン --- */
+const TABS=[['file','ファイル'],['home','ホーム'],['layout','ページレイアウト'],['formula','数式'],['data','データ'],['view','表示']];
+const RB={
+ file:[[['save','▣','上書き保存'],['print','⎙','印刷']]],
+ home:[[['paste','▤','貼り付け','pasteMenu'],['cut','✂','切り取り',0,1],['copy','⧉','コピー',0,1]],[['bold','B','太字',0,1],['borderMenu','田','罫線',1]],[['comma',',','桁区切り',0,1],['fmtDlg','％','表示形式']],[['sum:SUM','Σ','オートSUM','sumMenu'],['sortMenu','⇅','並べ替えと\nフィルター',1],['find','⌕','検索']]],
+ layout:[[['areaMenu','▭','印刷範囲',1]]],
+ formula:[[['sum:SUM','Σ','オートSUM','sumMenu']]],
+ data:[[['sortAsc','A↓Z','昇順'],['sortDesc','Z↓A','降順'],['filter','▽','フィルター']]],
+ view:[[['freezeMenu','⊟','ウィンドウ枠\nの固定',1]]]};
+function renderTabs(){$('xtabs').innerHTML=TABS.map(t=>'<button data-tab="'+t[0]+'" class="'+(t[0]===X.tab?'on':'')+(t[0]==='file'?' file':'')+'">'+t[1]+'</button>').join('');
+ const fOn=!!X.filter,bOn=!!(X.cells[K(X.sel.ar,X.sel.ac)]||{}).b;
+ $('xrib').innerHTML=RB[X.tab].map(g=>'<div class="rg">'+g.map(b=>'<button class="rb'+(b[4]?' sm':'')+((b[0]==='filter'&&fOn)||(b[0]==='bold'&&bOn)?' on':'')+'" data-act="'+b[0]+'" title="'+b[2].replace('\n','')+'"><span class="ic"'+(b[0]==='bold'?' style="font-family:Georgia,serif"':'')+'>'+esc(b[1])+'</span><span>'+esc(b[2]).replace('\n','<br>')+(b[3]?' <span class="dd"'+(typeof b[3]==='string'?' data-act="'+b[3]+'" style="padding:2px 3px;margin:-2px -3px;border-radius:3px;outline:1px solid #ccc"':'')+'>▼</span>':'')+'</span></button>').join('')+'</div>').join('')}
+$('xtabs').addEventListener('mousedown',e=>e.preventDefault());
+$('xtabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b||X.locked)return;X.tab=b.dataset.tab;renderTabs();log('tab',{v:X.tab});focusEd()});
+sim.querySelectorAll('.xrib,.xtitle').forEach(el=>el.addEventListener('mousedown',e=>e.preventDefault()));
+function ribClick(e){const b=e.target.closest('[data-act]');if(!b||X.locked)return;const a=b.dataset.act;
+ const S=sim.getBoundingClientRect(),B=b.getBoundingClientRect(),x=B.left-S.left,y=B.bottom-S.top+2;
+ if(a==='pasteMenu')return showMenu([['paste','貼り付け','▤'],['pasteValues','値の貼り付け','123']],x,y);
+ if(a==='borderMenu')return showMenu([['borderAll','格子','田'],['borderNone','枠なし','□']],x,y);
+ if(a==='sumMenu')return showMenu([['sum:SUM','合計','Σ'],['sum:AVERAGE','平均',''],['sum:MAX','最大値',''],['sum:MIN','最小値','']],x,y);
+ if(a==='sortMenu')return showMenu([['sortAsc','昇順','A↓Z'],['sortDesc','降順','Z↓A'],'-',['filter','フィルター','▽']],x,y);
+ if(a==='areaMenu')return showMenu([['setArea','印刷範囲の設定',''],['clearArea','印刷範囲のクリア','']],x,y);
+ if(a==='freezeMenu')return showMenu([['freeze','先頭行の固定',''],['unfreeze','ウィンドウ枠固定の解除','']],x,y);
+ act(a)}
+$('xrib').addEventListener('click',ribClick);sim.querySelector('.xtitle').addEventListener('click',ribClick);
+function act(a){
+ if(X.locked)return;closeMenus();
+ if(a.startsWith('sum:'))return autoSum(a.slice(4));
+ const F={save:doSave,print:openPrint,undo,redo,copy:()=>{if(X.mode!=='ready')commit(0,0);copySel(false)},cut:()=>{if(X.mode!=='ready')commit(0,0);copySel(true)},paste:()=>paste(false),pasteValues:()=>paste(true),
+  bold,borderAll:()=>border(true),borderNone:()=>border(false),comma:()=>setFmt('comma'),fmtDlg,find:openFind,sortAsc:()=>sortData('asc'),sortDesc:()=>sortData('desc'),filter:toggleFilter,
+  setArea:()=>{if(X.mode!=='ready')commit(0,0);pushU();X.printArea=selR();log('printArea',{r:rs(X.printArea)});render();toast('印刷範囲を '+rs(X.printArea)+' に設定しました');changed()},
+  clearArea:()=>{pushU();X.printArea=null;log('printAreaClear');toast('印刷範囲をクリアしました');changed()},
+  freeze:()=>{X.freeze=true;log('freeze');render();changed()},unfreeze:()=>{X.freeze=false;log('unfreeze');render();changed()},
+  insRow:()=>rowOp(X.sel.r0,1),delRow:()=>rowOp(X.sel.r0,-1)};
+ if(F[a]){F[a]();renderTabs();if(!X.pvOpen&&!dlg.classList.contains('on'))focusEd()}}
+function doSave(){if(X.mode!=='ready')commit(0,0);log('save');toast('上書き保存しました ✓');changed()}
+
+/* --- キー表示 --- */
+const KN={ArrowDown:'↓',ArrowUp:'↑',ArrowLeft:'←',ArrowRight:'→',Escape:'Esc',Delete:'Delete',Backspace:'BackSpace',Enter:'Enter',Tab:'Tab',F2:'F2',PageDown:'PageDown',PageUp:'PageUp',Home:'Home'};
+let ksT;function showKeys(e){if(e.isComposing||e.keyCode===229)return;const k=e.key;if(['Control','Shift','Alt','Meta','CapsLock'].includes(k))return;
+ const sp=KN[k];if(!(e.ctrlKey||e.altKey||sp))return;const parts=[];if(e.ctrlKey)parts.push('Ctrl');if(e.shiftKey)parts.push('Shift');if(e.altKey)parts.push('Alt');parts.push(sp||(k.length===1?k.toUpperCase():k));
+ const el=$('keyshow');el.innerHTML=parts.map(p=>'<span class="kc">'+esc(p)+'</span>').join('<span class="plus">＋</span>');el.classList.add('on');clearTimeout(ksT);ksT=setTimeout(()=>el.classList.remove('on'),1300)}
+
+/* --- キーボード --- */
+const DIR={ArrowDown:[1,0],ArrowUp:[-1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]};
+function onKey(e){
+ if(X.locked){if(e.ctrlKey&&'spfa'.includes(e.key.toLowerCase()))e.preventDefault();return}
+ if(e.isComposing||e.keyCode===229)return;
+ const k=e.key,ctrl=e.ctrlKey||e.metaKey,sh=e.shiftKey,lk=k.length===1?k.toLowerCase():k;
+ if(X.pvOpen){if(ctrl&&lk==='p')e.preventDefault();return}
+ if(menu.classList.contains('on')&&k==='Escape'){e.preventDefault();closeMenus();return}
+ if(X.mode!=='ready'){
+  if(k==='Enter'&&!e.altKey){e.preventDefault();commit(sh?-1:1,0);return}
+  if(k==='Tab'){e.preventDefault();commit(0,sh?-1:1);log('tab');return}
+  if(k==='Escape'){e.preventDefault();cancelEdit();return}
+  if(k==='F2'){e.preventDefault();X.mode=X.mode==='edit'?'enter':'edit';status();return}
+  if(DIR[k]){const [dr,dc]=DIR[k];if(pointable()&&X.mode==='enter'){e.preventDefault();prefMove(dr,dc,sh);return}if(X.mode==='enter'){e.preventDefault();commit(dr,dc);return}return}
+  if(ctrl&&['s','p','f','b','l'].includes(lk)){e.preventDefault();if(lk==='s'){commit(0,0);doSave()}return}
+  return}
+ if(DIR[k]){e.preventDefault();const [dr,dc]=DIR[k],s=X.sel;
+  if(ctrl&&sh){const [r,c]=jump(s.fr,s.fc,dr,dc);extendTo(r,c);afterMove('ctrlShiftArrow');return}
+  if(ctrl){const [r,c]=jump(s.ar,s.ac,dr,dc);setCell(r,c);afterMove('ctrlArrow');return}
+  if(sh){extendTo(dr?stepRow(s.fr,dr):s.fr,s.fc+dc);afterMove('shiftArrow');return}
+  setCell(dr?stepRow(s.ar,dr):s.ar,s.ac+dc);afterMove('move');return}
+ if(k==='Enter'){e.preventDefault();setCell(stepRow(X.sel.ar,sh?-1:1),X.sel.ac);afterMove('move');return}
+ if(k==='Tab'){e.preventDefault();setCell(X.sel.ar,X.sel.ac+(sh?-1:1));afterMove('move');log('tab');return}
+ if(k==='PageDown'||k==='PageUp'){e.preventDefault();setCell(Math.max(0,Math.min(X.rows-1,X.sel.ar+(k==='PageDown'?18:-18))),X.sel.ac);afterMove('move');return}
+ if(k==='Home'&&!ctrl){e.preventDefault();setCell(X.sel.ar,0);afterMove('move');return}
+ if(k==='F2'){e.preventDefault();startEdit('edit',rawAt(X.sel.ar,X.sel.ac));log('f2');changed();return}
+ if(k==='Delete'){e.preventDefault();clearSel();return}
+ if(k==='Backspace'){e.preventDefault();setCell(X.sel.ar,X.sel.ac);startEdit('enter','');return}
+ if(k==='Escape'){e.preventDefault();if(X.clip){X.clip=null;log('clipClear');renderSel();changed()}closeMenus();return}
+ if(ctrl&&sh&&lk==='l'){e.preventDefault();toggleFilter();renderTabs();return}
+ if(ctrl&&!e.altKey){const m={c:()=>copySel(false),x:()=>copySel(true),v:()=>paste(false),z:undo,y:redo,s:doSave,a:selAll,b:bold,f:openFind,p:openPrint,'1':fmtDlg};
+  if(m[lk]){e.preventDefault();m[lk]();renderTabs();return}
+  if(['d','h','r','g','e','u','i','k','j','o','l'].includes(lk))e.preventDefault();
+  return}
+ if(document.activeElement!==ed)focusEd()}
+document.addEventListener('keydown',e=>{
+ const inSim=sim.contains(e.target);
+ if(e.target===ed){showKeys(e);onKey(e);return}
+ if(!$('vLesson').classList.contains('on'))return;
+ if(inSim&&(e.target.closest('#dlg')||e.target.closest('#pv'))){if((e.ctrlKey)&&'spf'.includes(e.key.toLowerCase()))e.preventDefault();return}
+ if(X.locked)return;
+ const tag=e.target.tagName;if(tag==='INPUT'||tag==='SELECT'||tag==='TEXTAREA')return;
+ if(tag==='BUTTON'&&(e.key==='Enter'||e.key===' ')&&!sim.contains(e.target))return;
+ focusEd();showKeys(e);onKey(e)});
+ed.addEventListener('input',()=>{if(X.locked){ed.value='';return}if(X.mode==='ready'){setCell(X.sel.ar,X.sel.ac);startEdit('enter');renderSel()}X.pref=null;edPlace();placeBoxes();fbar();status()});
+ed.addEventListener('compositionstart',()=>{if(X.mode==='ready'&&!X.locked){setCell(X.sel.ar,X.sel.ac);startEdit('enter');renderSel()}});
+
+/* --- マウス --- */
+function cellFrom(el){const td=el&&el.closest?el.closest('#grid td'):null;if(!td)return null;const tr=td.parentElement;return{r:tr.sectionRowIndex,c:td.cellIndex-1}}
+gin.addEventListener('mousedown',e=>{
+ if(X.locked||e.button!==0){if(e.button===2)e.preventDefault();return}
+ closeMenus();
+ const fb=e.target.closest('.fbtn');if(fb){e.preventDefault();filterPop(+fb.dataset.fb,fb);return}
+ if(e.target.id==='fillh'){e.preventDefault();if(X.mode!=='ready')commit(0,0);X.drag={k:'fill'};return}
+ const rz=e.target.closest('.rz');if(rz){e.preventDefault();const c=+rz.dataset.rz;X.drag={k:'rz',c,x:e.clientX,w:X.colW[c],snap:snap()};return}
+ if(e.target===ed)return;
+ e.preventDefault();
+ const ch=e.target.closest('th[data-col]'),rh=e.target.closest('th.rh'),co=e.target.closest('th.corner'),cl=cellFrom(e.target);
+ if(X.mode!=='ready'&&cl&&pointable()){if(!X.pref)prefStart(cl.r,cl.c);else{X.pref.ar=X.pref.fr=cl.r;X.pref.ac=X.pref.fc=cl.c;prefApply()}X.drag={k:'pt'};focusEd();return}
+ if(X.mode!=='ready')commit(0,0);
+ if(co){setRange({r0:0,c0:0,r1:X.rows-1,c1:X.cols-1},0,0);log('selectAll',{r:'all'})}
+ else if(ch){const c=+ch.dataset.col;if(e.shiftKey){const c0=Math.min(X.sel.ac,c),c1=Math.max(X.sel.ac,c);setRange({r0:0,c0,r1:X.rows-1,c1},0,X.sel.ac)}else setRange({r0:0,c0:c,r1:X.rows-1,c1:c},0,c);X.drag={k:'col',c0:X.sel.ac};log('selCol',{c})}
+ else if(rh){const r=+rh.dataset.row;if(e.shiftKey){const r0=Math.min(X.sel.ar,r),r1=Math.max(X.sel.ar,r);setRange({r0,c0:0,r1,c1:X.cols-1},X.sel.ar,0)}else setRange({r0:r,c0:0,r1:r,c1:X.cols-1},r,0);X.drag={k:'row',r0:X.sel.ar};log('selRow',{r})}
+ else if(cl){if(e.shiftKey)extendTo(cl.r,cl.c);else setCell(cl.r,cl.c);X.drag={k:'sel'}}
+ else return;
+ renderSel();renderTabs();focusEd();changed()});
+gin.addEventListener('dblclick',e=>{if(X.locked)return;const rz=e.target.closest('.rz');if(rz){e.preventDefault();X.drag=null;autofit(+rz.dataset.rz);return}
+ const cl=cellFrom(e.target);if(cl&&X.mode==='ready'){setCell(cl.r,cl.c);renderSel();startEdit('edit',rawAt(cl.r,cl.c));log('dbl')}});
+document.addEventListener('mousemove',e=>{const d=X.drag;if(!d)return;
+ if(d.k==='rz'){X.colW[d.c]=Math.max(16,Math.round(d.w+e.clientX-d.x));const col=grid.querySelectorAll('col')[d.c+1];if(col)col.style.width=X.colW[d.c]+'px';placeBoxes();return}
+ const el=document.elementFromPoint(e.clientX,e.clientY);
+ if(d.k==='col'){const th=el&&el.closest('th[data-col]');if(th){const c=+th.dataset.col;setRange({r0:0,c0:Math.min(d.c0,c),r1:X.rows-1,c1:Math.max(d.c0,c)},0,d.c0);renderSel()}return}
+ if(d.k==='row'){const th=el&&el.closest('th.rh');if(th){const r=+th.dataset.row;setRange({r0:Math.min(d.r0,r),c0:0,r1:Math.max(d.r0,r),c1:X.cols-1},d.r0,0);renderSel()}return}
+ const cl=cellFrom(el);if(!cl)return;
+ if(d.k==='sel'){if(cl.r!==X.sel.fr||cl.c!==X.sel.fc){extendTo(cl.r,cl.c);renderSel()}}
+ if(d.k==='pt'&&X.pref){if(cl.r!==X.pref.fr||cl.c!==X.pref.fc){X.pref.fr=cl.r;X.pref.fc=cl.c;prefApply()}}
+ if(d.k==='fill'){const R=selR();let g=null;if(cl.r>R.r1&&(cl.r-R.r1)>=(cl.c-R.c1))g={r0:R.r0,c0:R.c0,r1:cl.r,c1:R.c1,tr:cl.r,tc:R.c1};else if(cl.c>R.c1)g={r0:R.r0,c0:R.c0,r1:R.r1,c1:cl.c,tr:R.r1,tc:cl.c};d.g=g;putBox($('fillbox'),g,!!g)}});
+document.addEventListener('mouseup',()=>{const d=X.drag;if(!d)return;X.drag=null;
+ if(d.k==='rz'){if(X.colW[d.c]!==d.w){X.undo.push(d.snap);X.redo=[];log('colWidth',{c:d.c});render();changed()}return}
+ if(d.k==='fill'){$('fillbox').style.display='none';if(d.g)doFill(d.g.tr,d.g.tc);return}
+ if(d.k==='sel'){const R=selR();if(R.r0!==R.r1||R.c0!==R.c1){log('dragSel',{r:rs(R)});changed()}}
+ if(d.k==='pt')focusEd()});
+gin.addEventListener('contextmenu',e=>{e.preventDefault();if(X.locked)return;if(X.mode!=='ready')commit(0,0);
+ const rh=e.target.closest('th.rh'),cl=cellFrom(e.target),R=selR(),p=simXY(e.clientX,e.clientY);
+ const pItems=[['cut','切り取り','✂'],['copy','コピー','⧉'],{pops:[['paste','▤','貼り付け'],['pasteValues','123','値']]}];
+ if(rh){const r=+rh.dataset.row;if(!(r>=R.r0&&r<=R.r1&&R.c0===0&&R.c1===X.cols-1)){setRange({r0:r,c0:0,r1:r,c1:X.cols-1},r,0);renderSel()}
+  showMenu([...pItems,'-',['insRow','挿入',''],['delRow','削除',''],'-',['fmtDlg','セルの書式設定...','']],p.x,p.y);log('rowMenu');return}
+ if(cl){if(!(cl.r>=R.r0&&cl.r<=R.r1&&cl.c>=R.c0&&cl.c<=R.c1)){setCell(cl.r,cl.c);renderSel()}
+  showMenu([...pItems,'-',['fmtDlg','セルの書式設定...','']],p.x,p.y);log('cellMenu')}});
+gw.addEventListener('scroll',()=>{placeBoxes();if(gw.scrollTop>250&&!X.scrolled){X.scrolled=true;log('scrolled');changed()}});
+document.addEventListener('mousedown',e=>{if(!menu.contains(e.target)&&!e.target.closest('[data-act]'))menu.classList.remove('on');
+ if(dlg.classList.contains('on')&&!dlg.contains(e.target)&&!dlg.dataset.keep)dlg.classList.remove('on')});
+window.addEventListener('resize',()=>{if($('vLesson').classList.contains('on'))placeBoxes()});
+
+/* --- シートの準備 --- */
+function loadSheet(spec){
+ X.rows=spec.rows||30;X.cols=spec.cols||8;X.cells={};X.colW=[];for(let c=0;c<X.cols;c++)X.colW.push(72);
+ if(spec.w)for(const L in spec.w)X.colW[colIdx(L)]=spec.w[L];
+ (spec.grid||[]).forEach((row,r)=>row.forEach((v,c)=>{if(v!==''&&v!=null)X.cells[K(r,c)]={v:String(v)}}));
+ if(spec.set)for(const a in spec.set){const p=pa(a);X.cells[K(p.r,p.c)]={v:String(spec.set[a])}}
+ const each=(s,fn)=>{if(!s)return;for(const part of[].concat(s)){const g=pr(part);for(let r=g.r0;r<=g.r1;r++)for(let c=g.c0;c<=g.c1;c++)fn(cobj(r,c))}};
+ each(spec.bold,o=>o.b=1);each(spec.bd,o=>o.bd=1);if(spec.fmt)for(const a in spec.fmt)each(a,o=>o.fmt=spec.fmt[a]);
+ for(const k in X.cells)if(X.cells[k].v===''&&!X.cells[k].b&&!X.cells[k].bd&&!X.cells[k].fmt)delete X.cells[k];
+ X.freeze=!!spec.freeze;X.filter=null;X.printArea=null;X.mode='ready';X.pref=null;X.clip=null;X.undo=[];X.redo=[];X.events=[];X.ps={scale:'none',printer:'home',page:0};X.scrolled=false;X.lastFind='';
+ ed.value='';ed.classList.add('idle');closePrint();closeMenus();dlg.classList.remove('on');dlg.dataset.keep='';X.tab=spec.tab||'home';
+ const p=pa(spec.sel||'A1');setCell(p.r,p.c);gw.scrollTop=0;gw.scrollLeft=0;render();renderTabs()}
+
+/* ===== 教材データ ===== */
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const ROSTER=(()=>{const R=rng(7),pick=a=>a[Math.floor(R()*a.length)];
+ const sei=['青木','石井','上田','江口','大野','加藤','木村','小林','佐藤','鈴木','田中','中村','西田','野口','長谷川','藤田','松本','村上','森','山口','山本','吉田','渡辺','伊藤','斎藤','清水','岡田','前田','高橋','池田'];
+ const mei=['さくら','健太','真央','翔','美里','悠','恵','大輔','彩','拓海','陽菜','直樹','結衣','亮','千尋','誠','葵','和也','奈々','優斗','舞','浩二','瑞希','涼','香織','裕子','達也','愛','智也','美穂'];
+ const dep=['営業部','営業部','営業部','総務部','経理部','人事部','企画部','企画部'];
+ const rows=[['No.','氏名','部署','入社日','売上（万円）']],used=new Set(['高橋 美咲']);
+ for(let i=1;i<=200;i++){let nm;if(i===152)nm='高橋 美咲';else{do{nm=pick(sei)+' '+pick(mei)}while(used.has(nm));used.add(nm)}
+  const y=2008+Math.floor(R()*18),m=[4,4,4,7,10,1][Math.floor(R()*6)];rows.push([i,nm,pick(dep),y+'/'+m+'/1',10*Math.floor(8+R()*90)])}
+ return rows})();
+const ROSTER_SALES=Object.fromEntries(ROSTER.slice(1).map(r=>[r[1],r[4]]));
+const KEIHI=(()=>{const R=rng(11),it=[['打ち合わせ交通費',1280],['会議用のお茶',3560],['郵送料',840],['コピー用紙',4800],['取引先への手土産',5400],['セミナー参加費',8000],['宅配便',1320],['文房具',980],['タクシー代',2100],['駐車場代',600]],who=['小林','井上','西田'];
+ const rows=[['日付','内容','金額','担当']];for(let i=0;i<60;i++){const x=it[Math.floor(R()*it.length)],d=new Date(Date.UTC(2026,3,1+Math.floor(i*3.6)));rows.push([(d.getUTCMonth()+1)+'/'+d.getUTCDate(),x[0],x[1],who[Math.floor(R()*3)]])}return rows})();
+const KOTSU=(()=>{const R=rng(5),pl=[['横浜','取引先で打ち合わせ'],['品川','セミナー参加'],['新宿','展示会の下見'],['川崎','納品の立ち会い'],['渋谷','資料の受け取り'],['大宮','研修会の手伝い'],['千葉','新店舗の見学']],nm=['小林 悠','井上 彩','西田 亮'],dp=['営業部','総務部','企画部'],tr=['電車','電車','バス','タクシー'];
+ const rows=[['日付','氏名','部署','用件','行き先','交通手段','金額','備考']];for(let i=0;i<24;i++){const p=pl[Math.floor(R()*pl.length)],t=tr[Math.floor(R()*tr.length)];rows.push(['11/'+(1+Math.floor(i*1.2)),nm[i%3],dp[i%3],p[1],p[0],t,t==='タクシー'?1800+10*Math.floor(R()*200):160+10*Math.floor(R()*90),i%5===0?'往復':''])}return rows})();
+const KOTSU_W={A:64,B:84,C:64,D:190,E:64,F:72,G:64,H:90};
+const ROS={rows:205,cols:7,grid:ROSTER,w:{A:44,B:96,C:64,D:80,E:92},bold:'A1:E1'};
+
+const CH=[
+{t:'画面と入力のきほん',lead:'マス目の呼び方と、入力・修正のしかた',sheet:'第1章',
+ sum:[{m:'列はアルファベット、行は数字。「B3」のように呼ぶ',l:'セル番地'},{k:['Enter'],l:'確定して下へ'},{k:['Tab'],l:'確定して右へ'},{k:['F2'],l:'今の文字を残して直す'},{k:['Delete'],l:'中身を消す'},{k:['Esc'],l:'入力をやめる'}],
+ sc:[
+ {t:'セルの「住所」',sit:'職場の先輩から電話。「その表の <b>B3</b> の数字、読み上げてくれる？」<br>……B3 って、どのマスのこと？',
+  ch:[{t:'上から2番目・左から3番目のマス',m:'ng',n:'逆です。アルファベット（B）が「たての列」、数字（3）が「よこの行」を表します。'},
+      {t:'B の列（たて）と、3 の行（よこ）が交わるマス',m:'best',n:'この「B3」のような呼び方を<b>セル番地</b>、1つ1つのマスを<b>セル</b>といいます。'},
+      {t:'表の中で、3番目に大きい数字',m:'ng',n:'B3 は数字の大きさではなく、マスの「場所」を表しています。'}],
+  how:{pts:['たての並びが<b>列</b>。上に A, B, C… とアルファベットがふってある','よこの並びが<b>行</b>。左に 1, 2, 3… と数字がふってある','「列のアルファベット＋行の数字」でセルの場所が決まる（例：B3）','今選んでいるセルの番地は、左上の<b>名前ボックス</b>にいつも出ている']},
+  data:{rows:20,cols:7,grid:[['品名','数量','金額'],['りんご',3,450],['みかん',10,800],['ぶどう',2,1200],['もも',4,1600]],sel:'A1'},
+  tasks:[{t:'<b>B3</b> のセルをクリックして選ぼう',h:'上の「B」と左の「3」が交わるマスです。「10」と書いてあります。',c:S=>S.act()==='B3'},
+         {t:'次は <b>D5</b> を選んでみよう（空いているマスでもOK）',h:'「D」は「金額」のとなりの列。そこを下へたどって、左の数字が「5」の行です。',c:S=>S.act()==='D5'},
+         {t:'今度はキーボードで。矢印キー（↑↓←→）で <b>A1</b> まで動かそう',h:'矢印キーを押すたびに、緑の枠が1つずつ動きます。← を3回、↑ を4回。',c:S=>S.act()==='A1'&&S.ev('move')}],
+  done:'名前ボックスには、いつも「今いるセルの番地」が出ています。迷子になったら、まずそこを見ればOK。'},
+ {t:'続けて入力する',sit:'お客さまの名前を、たてに3人ぶん入力したい。<br>1人打つたびにマウスで次のマスをクリック……ちょっと面倒です。',
+  ch:[{t:'1人入力するたびに、次のマスをマウスでクリックする',m:'ok',n:'それでも入力はできます。でも人数が増えると、かなり大変。'},
+      {t:'入力したら Enter キー。自動で1つ下のマスに移る',m:'best',n:'Enter を押すと入力が確定して、<b>そのまま1つ下</b>に移動します。'},
+      {t:'1つのマスに3人まとめて入力する',m:'ng',n:'「1つのセルに1つの情報」が基本です。まとめると、あとで並べ替えや集計ができなくなります。'}],
+  how:{keys:[{k:['Enter'],l:'確定して1つ下へ'},{k:['Tab'],l:'確定して1つ右へ'}],pts:['<b>漢字のときは Enter を2回</b>。1回目は変換の確定、2回目でセルの確定と移動','よこに入力していくときは Tab が便利']},
+  data:{rows:20,cols:7,grid:[['お客さま名'],[],[],[],[],['品名','個数']],bold:['A1','A6:B6'],w:{A:110}},
+  tasks:[{t:'<b>A2・A3・A4</b> に、名前を3人ぶん入力しよう（1人入れたら Enter）',h:'A2 をクリックして名前を打ち、Enter。漢字なら Enter を2回押すと、下の A3 に移ります。名前はひらがなでもOK。',c:S=>['A2','A3','A4'].every(a=>S.raw(a)!=='')},
+         {t:'こんどは横へ。<b>A7</b> に「りんご」と入れて <b>Tab</b>、<b>B7</b> に「3」と入れて Enter',h:'A7 をクリック →「りんご」→ Tab（キーボードの左上のほう）→「3」→ Enter。',c:S=>S.raw('A7')!==''&&S.raw('B7')!==''}],
+  done:'Enter＝下へ、Tab＝右へ。これだけで、マウスに持ちかえる回数がぐっと減ります。'},
+ {t:'直す・消す',sit:'「山田」と入力したセルを「山田 花子」に直したい。<br>セルを選んで打ち始めたら……<b>元の「山田」が消えて</b>、新しい文字だけになってしまった！',
+  ch:[{t:'セルを選んで F2 キーを押してから打つ',m:'best',n:'F2 を押すと、<b>今の文字を残したまま</b>、うしろに続けて書けます（左下の表示が「編集」になります）。'},
+      {t:'セルをダブルクリックしてから打つ',m:'ok',n:'これでもOK。F2 なら、マウスなしで同じことができます。'},
+      {t:'あきらめて、全部打ち直す',m:'ng',n:'短い文字ならそれでも……。でも長い住所などは大変です。'}],
+  how:{keys:[{k:['F2'],l:'今の文字を残して直す'},{k:['Delete'],l:'セルの中身を消す'},{k:['Esc'],l:'入力をやめて元に戻す'}],pts:['選んで<b>すぐ打つと上書き</b>（元の文字は消える）。<b>F2 のあとに打つと続きから</b>','打ちまちがえたら、確定（Enter）する前なら Esc で取り消せる']},
+  data:{rows:20,cols:7,grid:[['お名前','電話'],['山田','045-000-0001'],['佐藤 一郎','045-000-0002'],['（消してOK）']],bold:'A1:B1',w:{A:110,B:110}},
+  tasks:[{t:'<b>A2</b> の「山田」を「山田 花子」に直そう（F2 を使って）',h:'A2 を選んで F2 →「 花子」と打って Enter。スペースはあってもなくてもOK。',c:S=>S.raw('A2').startsWith('山田')&&S.raw('A2').replace(/[\s　]/g,'').length>2},
+         {t:'<b>A4</b> の中身を Delete キーで消そう',h:'A4 をクリックして、キーボードの Delete キー（右上のほう）。',c:S=>S.raw('A4')===''&&S.raw('A2').replace(/[\s　]/g,'').length>2},
+         {t:'取り消しの練習。<b>A3</b> を選んで何か打ち、<b>Enter の前に Esc</b>',h:'A3 を選んで「あいう」などと打ち、Enter を押さずに Esc（キーボードの左上）。元の「佐藤 一郎」のままならOK。',c:S=>S.ev('escCancel')&&S.raw('A3')==='佐藤 一郎'}],
+  done:'「すぐ打つ＝上書き」「F2＝続きから」。この違いを知っているだけで、うっかり消してしまう事故が減ります。'}]},
+
+{t:'失敗してもだいじょうぶ',lead:'元に戻す・やり直す・保存する。安心して触るための3つのキー',sheet:'第2章',
+ sum:[{k:['Ctrl','Z'],l:'元に戻す'},{k:['Ctrl','Y'],l:'やり直す'},{k:['Ctrl','S'],l:'上書き保存'}],
+ sc:[
+ {t:'元に戻す',sit:'表を整理していたら、うっかり<b>大事な数字をまとめて消して</b>しまった！<br>どこに何の数字があったか、もう思い出せない……。',
+  ch:[{t:'記憶をたよりに、がんばって打ち直す',m:'ng',n:'思い出せなければそこで終わり。まちがいのもとでもあります。'},
+      {t:'保存しないで Excel を閉じ、開き直す',m:'ok',n:'元には戻りますが、<b>最後に保存したあとの作業も全部消えます</b>。'},
+      {t:'Ctrl ＋ Z を押す',m:'best',n:'<b>直前の操作を取り消して</b>、消す前の状態に戻ります。'}],
+  how:{keys:[{k:['Ctrl','Z'],l:'元に戻す'}],pts:['押すたびに、1つずつ前の状態にさかのぼる','<b>迷ったら、まず Ctrl ＋ Z</b>。これを知っていれば、Excel は怖くない','左手の小指で Ctrl を押したまま、人さし指で Z']},
+  data:{rows:20,cols:7,grid:[['月','売上'],['4月',120],['5月',135],['6月',98],['7月',150],['8月',142]],bold:'A1:B1'},
+  tasks:[{t:'わざと消してみよう。<b>B2〜B6</b> をドラッグして選び、Delete',h:'B2 の上でマウスのボタンを押したまま B6 まで動かして離し、Delete キー。',c:S=>S.all('B2:B6',a=>S.raw(a)==='')},
+         {t:'<b>Ctrl ＋ Z</b> で元に戻そう',h:'Ctrl を押したまま Z を1回。',c:S=>S.ev('undo')&&S.n('B2')===120&&S.n('B6')===142}],
+  done:'消した数字が一瞬で戻りました。Ctrl ＋ Z は、入力・削除・貼り付け・書式の変更など、たいていの操作を取り消せます。'},
+ {t:'やり直す',sit:'Ctrl ＋ Z を連打していたら、<b>戻しすぎて</b>、消したくない入力まで消えてしまった……。',
+  ch:[{t:'もう一度 Ctrl ＋ Z を押す',m:'ng',n:'さらに前に戻ってしまいます。'},
+      {t:'Ctrl ＋ Y を押す',m:'best',n:'<b>戻しすぎた分を、もう一度やり直せます</b>。'},
+      {t:'消えた分を打ち直す',m:'ok',n:'それでも直せますが、Ctrl ＋ Y なら一瞬です。'}],
+  how:{keys:[{k:['Ctrl','Y'],l:'やり直す（戻しすぎを取り消す）'}],pts:['Z で戻る、Y で進む。セットで覚えよう']},
+  data:{rows:20,cols:7,grid:[['No.','メモ']],bold:'A1:B1',sel:'A2'},
+  tasks:[{t:'<b>A2・A3・A4</b> に、1・2・3 と入力しよう',h:'A2 に「1」→ Enter →「2」→ Enter →「3」→ Enter。',c:S=>S.n('A2')===1&&S.n('A3')===2&&S.n('A4')===3},
+         {t:'<b>Ctrl ＋ Z を3回</b>押して、全部消してみよう',h:'Ctrl を押したまま、Z をトン・トン・トンと3回。',c:S=>S.cnt('undo')>=3&&S.all('A2:A4',a=>S.raw(a)==='')},
+         {t:'<b>Ctrl ＋ Y を3回</b>押して、元どおりにしよう',h:'Ctrl を押したまま、Y を3回。',c:S=>S.ev('redo')&&S.n('A2')===1&&S.n('A3')===2&&S.n('A4')===3}],
+  done:'Ctrl ＋ Z と Ctrl ＋ Y で、時間を行ったり来たりできるイメージです。'},
+ {t:'保存する',sit:'30分かけて作った表。<br>もし今、パソコンが急に止まったら……？',
+  ch:[{t:'最後にまとめて1回だけ保存する',m:'ok',n:'最後まで何も起きなければOK。でも途中で止まると、それまでの作業が全部消えます。'},
+      {t:'自動保存があるから、何もしなくて大丈夫',m:'ng',n:'自動保存が効くのは OneDrive などに保存したファイルだけ。<b>いつも効いているとは限りません</b>。'},
+      {t:'区切りのいいところで、こまめに Ctrl ＋ S',m:'best',n:'一瞬で<b>上書き保存</b>できます。'}],
+  how:{keys:[{k:['Ctrl','S'],l:'上書き保存'}],pts:['新しく作ったファイルを初めて保存するときだけ、名前と保存場所を決める画面が出る','自動保存が効くのは OneDrive などに保存したファイルだけ。<b>いつも効いているとは限らない</b>','<b>「ひと区切りついたら Ctrl ＋ S」</b>をクセにしよう']},
+  data:{rows:20,cols:7,grid:[['今日やること']],bold:'A1',w:{A:150},sel:'A2'},
+  tasks:[{t:'<b>A2</b> に、今日やることを1つ入力しよう',h:'A2 に、たとえば「請求書の送付」と打って Enter。',c:S=>S.raw('A2')!==''},
+         {t:'<b>Ctrl ＋ S</b> で保存しよう',h:'Ctrl を押したまま S。画面に「上書き保存しました」と出ればOK。',c:S=>S.ev('save')}],
+  done:'この先の練習でも、区切りで Ctrl ＋ S を押してみてください。指が覚えたら勝ちです。'}]},
+
+{t:'コピー・貼り付け',lead:'同じ内容を何度も打たない。コピー・移動・値だけ貼り付け・連続データ',sheet:'第3章',
+ sum:[{k:['Ctrl','C'],l:'コピー'},{k:['Ctrl','X'],l:'切り取り（移動）'},{k:['Ctrl','V'],l:'貼り付け'},{m:'右クリック →「値（123）」',l:'数字だけ貼り付け'},{m:'右下の■をドラッグ',l:'連続データ（オートフィル）'}],
+ sc:[
+ {t:'コピーして貼り付ける',sit:'3人とも同じ会社。<b>B2</b> に打った住所を、下の B3・B4 にも入れたい。',
+  ch:[{t:'B3・B4 にも同じ住所を打つ',m:'ng',n:'打ちまちがいのもと。長い住所ならなおさらです。'},
+      {t:'B2 を選んで Ctrl ＋ C → B3 を選んで Ctrl ＋ V',m:'best',n:'<b>C でコピー、V で貼り付け</b>です。'},
+      {t:'右クリック →「コピー」、右クリック →「貼り付け」',m:'ok',n:'これでもOK。キーボードなら、もっと速くできます。'}],
+  how:{keys:[{k:['Ctrl','C'],l:'コピー'},{k:['Ctrl','V'],l:'貼り付け'}],pts:['コピーすると、元のセルが<b>動く点線</b>で囲まれる','点線が出ている間は、何回でも貼り付けられる','終わったら <b>Esc</b> で点線を消す']},
+  data:{rows:20,cols:7,grid:[['名前','住所'],['青木','東京都中央区ひかり町1-2-3'],['石井'],['上田']],bold:'A1:B1',w:{B:210}},
+  tasks:[{t:'<b>B2</b> を選んで <b>Ctrl ＋ C</b>（点線で囲まれればOK）',h:'B2 をクリックしてから、Ctrl を押したまま C。',c:S=>S.ev('copy')&&X.clip&&rs(X.clip)==='B2'},
+         {t:'<b>B3</b> を選んで <b>Ctrl ＋ V</b>',h:'B3 をクリックして、Ctrl を押したまま V。',c:S=>S.raw('B3')===S.raw('B2')},
+         {t:'<b>B4</b> にも <b>Ctrl ＋ V</b>',h:'点線が出ていれば、もう1回貼り付けられます。消えていたら、B2 をもう一度 Ctrl ＋ C。',c:S=>S.raw('B4')===S.raw('B2')},
+         {t:'<b>Esc</b> で点線を消そう',h:'キーボードの左上の Esc キー。',c:S=>!X.clip}],
+  done:'ちなみに、<b>B3〜B4 をまとめて選んでから Ctrl ＋ V</b> すると、1回で両方に貼り付けられます。'},
+ {t:'切り取って移動する',sit:'メモを書く場所をまちがえた！<br><b>E2</b> に書いた「午前中に届く」を、メモ欄の <b>C2</b> に移したい。',
+  ch:[{t:'C2 に打ち直して、E2 を消す',m:'ok',n:'できますが、2手間かかります。'},
+      {t:'E2 をコピーして、C2 に貼る',m:'ng',n:'それだと E2 にも残ったままになります。'},
+      {t:'E2 を選んで Ctrl ＋ X → C2 を選んで Ctrl ＋ V',m:'best',n:'<b>X は切り取り</b>。貼り付けると、元の場所からは消えます。'}],
+  how:{keys:[{k:['Ctrl','X'],l:'切り取り（移動）'},{k:['Ctrl','V'],l:'貼り付け'}],pts:['X はハサミの形、と覚えると忘れない','コピーは「増やす」、切り取りは「動かす」']},
+  data:{rows:20,cols:7,grid:[['品名','個数','メモ'],['りんご',3],['みかん',10]],set:{E2:'午前中に届く'},bold:'A1:C1',w:{C:110,E:110}},
+  tasks:[{t:'<b>E2</b> の「午前中に届く」を <b>C2</b> に移動しよう',h:'E2 を選んで Ctrl ＋ X → C2 を選んで Ctrl ＋ V。',c:S=>S.raw('C2')==='午前中に届く'&&S.raw('E2')===''}],
+  done:'Ctrl ＋ X → Ctrl ＋ V で「引っ越し」完了です。'},
+ {t:'値だけ貼り付ける',sit:'<b>B5</b> の合計をコピーして、報告用の <b>E2</b> に貼り付けたら……<br>「<b>#REF!</b>」という、なぞの表示になってしまった！',
+  ch:[{t:'表示されている数字を見ながら、手で打つ',m:'ok',n:'その場はしのげますが、打ちまちがいのもとです。'},
+      {t:'もう一度 Ctrl ＋ V を押す',m:'ng',n:'何回貼っても同じ結果になります。'},
+      {t:'E2 で右クリック →「貼り付けのオプション」の「値」',m:'best',n:'<b>見えている数字だけ</b>を貼り付けられます。'}],
+  how:{mouse:'右クリック →「貼り付けのオプション」→「値」（123 と書かれたボタン）',pts:['合計のセルの中身は、数字ではなく<b>計算式</b>（=SUM(B2:B4)）','そのまま貼ると<b>計算式ごと引っ越して</b>、計算する場所がずれる。行き先がないと #REF!','「値」で貼ると、<b>見えている数字だけ</b>が入る']},
+  data:{rows:20,cols:7,grid:[['品名','金額','','報告用'],['文房具',3200,'','今月の合計'],['お茶',1580],['切手',840],['合計','=SUM(B2:B4)']],bold:['A1:B1','D1','A5:B5'],w:{D:84,E:84}},
+  tasks:[{t:'まずは普通に。<b>B5</b> を Ctrl ＋ C → <b>E2</b> で Ctrl ＋ V。#REF! になるのを見てみよう',h:'B5 をクリック → Ctrl ＋ C → E2 をクリック → Ctrl ＋ V。',c:S=>S.t('E2')==='#REF!'},
+         {t:'<b>Ctrl ＋ Z</b> で元に戻そう',h:'Ctrl を押したまま Z。E2 が空になればOK。',c:S=>S.raw('E2')===''&&S.ev('undo')},
+         {t:'もう一度 <b>B5</b> を Ctrl ＋ C → <b>E2</b> を右クリック →「値」で貼り付け',h:'右クリックで出るメニューの「貼り付けのオプション」に並ぶボタンのうち、「123」と書かれたもの（値）を押します。',c:S=>S.raw('E2')==='5620'}],
+  done:'「計算式ではなく、数字だけほしい」ときは「値」。表を別の資料にまとめるときによく使います。'},
+ {t:'連続データを一気に入れる',sit:'1〜10の通し番号と、4月1日〜4月7日の日付、それに曜日を入れたい。<br>全部ひとつずつ打つ……？',
+  ch:[{t:'1から順番に、全部手で打つ',m:'ng',n:'10個ならまだしも、100個になったら大変です。'},
+      {t:'「1」だけ入れて、右下の■を下へドラッグ',m:'ok',n:'おしい！ 数字1つだけだと「1, 1, 1…」と<b>同じ数字のコピー</b>になります。'},
+      {t:'「1」「2」を入れて2つ選び、右下の■を下へドラッグ',m:'best',n:'2つ入れると、Excel が<b>「1つずつ増える」と理解</b>して続きを入れてくれます。'}],
+  how:{mouse:'選んだ範囲の右下の小さな■（フィルハンドル）を、下へドラッグ',pts:['■にマウスを合わせると、ポインタが細い <b>＋</b> に変わる。そこでドラッグ','数字は<b>2つ入れて、両方選んでから</b>ドラッグするのがコツ（1つだけだと「1, 1, 1…」と同じ数字のコピーになる）','日付・曜日・「1月」などは、1つだけでも続きが入る']},
+  data:{rows:20,cols:7,grid:[['No.','日付','曜日'],[1,'4/1','月'],[2]],bold:'A1:C1'},
+  tasks:[{t:'<b>A2〜A3</b> を選んで、■を <b>A11</b> までドラッグ（1〜10 になればOK）',h:'A2 から A3 までドラッグして2つ選ぶ → 右下の■を、左の行番号が「11」の行までドラッグ。',c:S=>{for(let i=1;i<=10;i++)if(S.n('A'+(i+1))!==i)return false;return true}},
+         {t:'<b>B2</b> の■を <b>B8</b> までドラッグ（4月1日〜4月7日）',h:'B2 をクリック → 右下の■を、行番号「8」までドラッグ。',c:S=>S.date('B3')==='4/2'&&S.date('B8')==='4/7'},
+         {t:'<b>C2</b> の■を <b>C8</b> までドラッグ（月〜日）',h:'C2 をクリック → 右下の■を、行番号「8」までドラッグ。',c:S=>S.raw('C3')==='火'&&S.raw('C8')==='日'}],
+  done:'■のドラッグ（オートフィル）は、日付の表や名簿づくりで大活躍します。'}]},
+
+{t:'一瞬で移動・選択',lead:'200行の名簿でも、キー1つで端まで。マウスより速く・正確に選ぶ',sheet:'第4章',star:1,
+ sum:[{k:['Ctrl','↓'],l:'下の端まで移動（↑→← も同じ）'},{k:['Shift','→'],l:'選ぶ範囲を広げる'},{k:['Ctrl','Shift','↓'],l:'端までまとめて選ぶ'},{k:['Ctrl','A'],l:'表全体を選ぶ'},{m:'列番号・行番号をクリック',l:'列・行ぜんぶを選ぶ'}],
+ sc:[
+ {t:'表の端まで一瞬で移動',sit:'200人分の名簿。<b>いちばん下の人</b>を確認したい。<br>マウスのホイールで、ずーっとスクロール……？',
+  ch:[{t:'↓キーを押しっぱなしにする',m:'ok',n:'いつかは着きますが、200行だとけっこう待ちます。'},
+      {t:'Ctrl ＋ ↓ を押す',m:'best',n:'<b>データが続いている端まで、一瞬で</b>移動します。'},
+      {t:'マウスのホイールでがんばる',m:'ng',n:'行きすぎたり、手が疲れたり……。'}],
+  how:{keys:[{k:['Ctrl','↓'],l:'下の端へ'},{k:['Ctrl','↑'],l:'上の端へ'},{k:['Ctrl','→'],l:'右の端へ'},{k:['Ctrl','←'],l:'左の端へ'}],pts:['<b>途中に空白のセルがあると、そこで止まる</b>（もう一度押すと続きへ）']},
+  data:ROS,
+  tasks:[{t:'<b>A1</b> から <b>Ctrl ＋ ↓</b> で、いちばん下（A201）へ',h:'A1 が選ばれている状態で、Ctrl を押したまま ↓ を1回。',c:S=>S.act()==='A201'},
+         {t:'<b>Ctrl ＋ ↑</b> で、いちばん上（A1）へ戻ろう',h:'Ctrl を押したまま ↑ を1回。',c:S=>S.act()==='A1'},
+         {t:'<b>Ctrl ＋ →</b> で、表の右端（E1）へ',h:'Ctrl を押したまま → を1回。',c:S=>S.act()==='E1'}],
+  done:'200行でも一瞬。1,000行でも1万行でも、かかる時間は同じです。'},
+ {t:'となりの数セルだけ選ぶ',sit:'3行目の「No.・氏名・部署」の3つだけを選びたい。<br>マウスでドラッグすると、行きすぎたり足りなかったり……。',
+  ch:[{t:'Shift を押しながら → を押す',m:'best',n:'<b>押した分だけ、選ぶ範囲が広がります</b>。'},
+      {t:'Ctrl を押しながら → を押す',m:'ng',n:'それは「移動」。選ぶ範囲は広がりません。'},
+      {t:'慎重にドラッグする',m:'ok',n:'できますが、細かい範囲ほど難しくなります。'}],
+  how:{keys:[{k:['Shift','→'],l:'右へ1つ広げる'},{k:['Shift','↓'],l:'下へ1つ広げる'}],pts:['広げすぎたら、Shift を押したまま反対の矢印で戻せる','<b>Shift ＝「選ぶ」、Ctrl ＝「端まで」</b>']},
+  data:Object.assign({},ROS,{sel:'A3'}),
+  tasks:[{t:'<b>A3</b> から <b>Shift ＋ →</b> を2回押して、A3〜C3 を選ぼう',h:'A3 が選ばれているのを確かめて、Shift を押したまま → を2回。',c:S=>S.sel()==='A3:C3'},
+         {t:'そのまま <b>Shift ＋ ↓</b> を2回押して、A3〜C5 にしよう',h:'Shift を押したまま ↓ を2回。',c:S=>S.sel()==='A3:C5'}],
+  done:'マウスのドラッグが苦手でも、キーなら1マス単位でぴったり選べます。'},
+ {t:'端まで一気に選ぶ',sit:'200人分の「氏名」の列だけを、全部選んでコピーしたい。<br>マウスで200行ぶんドラッグ……手がつりそう。',
+  ch:[{t:'Ctrl ＋ ↓ を押す',m:'ng',n:'それは「移動」だけ。選ぶには Shift も一緒に。'},
+      {t:'B2 を選んで、Ctrl と Shift を押しながら ↓',m:'best',n:'<b>Ctrl（端まで）＋ Shift（選ぶ）</b>の合わせ技です。'},
+      {t:'B2 からマウスでドラッグして下まで',m:'ok',n:'できますが、スクロールしながら200行は大変です。'}],
+  how:{keys:[{k:['Ctrl','Shift','↓'],l:'下の端までまとめて選ぶ'},{k:['Ctrl','Shift','→'],l:'右の端までまとめて選ぶ'}],pts:['<b>Ctrl と Shift を左手で押したまま</b>、右手で矢印','この章でいちばん便利な技。コピーや書式を変える前に、まずこれで選ぶ']},
+  data:ROS,
+  tasks:[{t:'<b>B2</b> を選んで <b>Ctrl ＋ Shift ＋ ↓</b>（B2〜B201 が選ばれればOK）',h:'B2 をクリック → Ctrl と Shift を左手で押したまま、↓ を1回。',c:S=>S.sel()==='B2:B201'},
+         {t:'<b>A1</b> を選んで <b>Ctrl ＋ Shift ＋ →</b>、続けて <b>Ctrl ＋ Shift ＋ ↓</b>（表全体 A1〜E201）',h:'A1 をクリック → Ctrl と Shift を押したまま → を1回、そのまま ↓ を1回。',c:S=>S.sel()==='A1:E201'}],
+  done:'選んだ範囲の個数と合計は、いちばん下の緑の帯（ステータスバー）にも出ています。'},
+ {t:'まとめて選ぶ',sit:'表をまるごとコピーしたい。<br>それから、C列（部署）ぜんぶの色を変えたい。',
+  ch:[{t:'A1 から右下までドラッグ',m:'ok',n:'小さい表ならOK。大きい表だと大変です。'},
+      {t:'1行ずつ選ぶ',m:'ng',n:'200回は大変です……。'},
+      {t:'表の中のどこかを選んで Ctrl ＋ A',m:'best',n:'<b>表全体がまとめて選ばれます</b>。列ぜんぶは、上の列番号（C）をクリック。'}],
+  how:{keys:[{k:['Ctrl','A'],l:'表全体を選ぶ（もう1回でシート全体）'}],mouse:'列番号（A, B, C…）や行番号（1, 2, 3…）をクリック → その列・行ぜんぶを選ぶ',pts:['表から離れた空のセルで Ctrl ＋ A を押すと、シート全体が選ばれる']},
+  data:Object.assign({},ROS,{sel:'B5'}),
+  tasks:[{t:'表の中の好きなセルを選んで <b>Ctrl ＋ A</b>',h:'表の中ならどこでもOK。Ctrl を押したまま A を1回だけ。',c:S=>S.sel()==='A1:E201'},
+         {t:'上の列番号の <b>C</b> をクリックして、C列ぜんぶを選ぼう',h:'表の上の、灰色の帯にある「C」の文字をクリック。',c:S=>S.sel()==='C1:C'+X.rows},
+         {t:'左の行番号の <b>5</b> をクリックして、5行目ぜんぶを選ぼう',h:'表の左の、灰色の帯にある「5」の数字をクリック。',c:S=>S.sel()==='A5:'+CL(X.cols-1)+'5'}],
+  done:'「選ぶ」が速くなると、Excel の作業はぜんぶ速くなります。'}]},
+
+{t:'表を見やすく整える',lead:'列の幅・行の追加と削除・太字と罫線・桁区切り・見出しの固定',sheet:'第5章」と「第5章_列幅と固定',
+ sum:[{m:'列番号の境目をダブルクリック',l:'列幅を自動で合わせる'},{m:'行番号を右クリック →「挿入」「削除」',l:'行を足す・消す'},{k:['Ctrl','B'],l:'太字'},{m:'ホーム →「罫線」→「格子」',l:'表に線を引く'},{m:'ホーム →「,」',l:'桁区切り'},{m:'表示 →「ウィンドウ枠の固定」',l:'見出しを固定'}],
+ sc:[
+ {t:'列の幅を合わせる',sit:'「内容」の文字が途中で切れて読めない。<br>「金額」には「<b>####</b>」と出ている……壊れた？',
+  ch:[{t:'「####」は壊れているので、数字を打ち直す',m:'ng',n:'壊れていません。<b>幅が足りなくて表示しきれない</b>だけです。'},
+      {t:'列番号の境目の線をダブルクリック',m:'best',n:'<b>中身にぴったり合う幅</b>に、自動で広がります。'},
+      {t:'文字を小さくする',m:'ok',n:'読みにくくなるので、まずは幅を広げましょう。'}],
+  how:{mouse:'列番号の右の境目にマウスを合わせて（↔ の形になったら）ダブルクリック',pts:['ドラッグすれば、好きな幅にもできる','「####」は「数字が入りきらない」のサイン']},
+  data:{rows:20,cols:7,grid:[['日付','内容','金額','担当'],['11/5','取引先との打ち合わせ（交通費）',1280,'小林'],['11/8','会議用のお茶とお菓子',3560,'井上'],['11/12','郵送料（請求書の送付）',840,'小林'],['11/20','コピー用紙 5箱',12800,'井上'],['11/26','年末のあいさつの手土産',54000,'小林']],bold:'A1:D1',w:{B:64,C:34}},
+  tasks:[{t:'<b>B</b> と <b>C</b> の列番号の境目をダブルクリックして、「内容」が全部読めるようにしよう',h:'上の灰色の帯の「B」と「C」の間の線にマウスを合わせ、↔ の形になったらダブルクリック。',c:S=>S.fits('B')},
+         {t:'<b>C</b> と <b>D</b> の境目もダブルクリックして、「金額」の #### を直そう',h:'「C」と「D」の間の線で、同じようにダブルクリック。',c:S=>S.fits('C')}],
+  done:'印刷やメールの前に、「切れていないか」「#### がないか」を見るクセをつけると安心です。'},
+ {t:'行を足す・消す',sit:'表の途中に<b>1件書き忘れ</b>があった。それに、<b>いらない行</b>もまぎれている。<br>下の行を全部ずらして打ち直す……？',
+  ch:[{t:'行番号を右クリック →「挿入」／「削除」',m:'best',n:'下の行は<b>自動でずれて</b>くれます。'},
+      {t:'いらない行を選んで Delete キー',m:'ok',n:'中身は消えますが、<b>空っぽの行が残ります</b>。行ごと消すなら「削除」。'},
+      {t:'下の行を全部打ち直す',m:'ng',n:'時間がかかるうえ、まちがいのもとです。'}],
+  how:{mouse:'左の行番号を右クリック →「挿入」（上に1行ふえる）／「削除」（行ごと消える）',pts:['「挿入」は、選んだ行の<b>上に</b>空の行が入る','Delete キー＝中身だけ消す、「削除」＝行ごと消す']},
+  data:{rows:20,cols:7,grid:[['日付','内容','金額'],['11/5','打ち合わせ交通費',1280],['11/8','会議用のお茶',3560],['（この行はいらない）','',''],['11/12','郵送料',840],['11/20','コピー用紙',12800]],bold:'A1:C1',w:{A:130,B:120}},
+  tasks:[{t:'行番号 <b>4</b>（いらない行）を右クリック →「削除」',h:'左の灰色の帯の「4」を右クリック → メニューの「削除」。',c:S=>!S.any(v=>v.includes('いらない'))&&S.raw('B4')==='郵送料'},
+         {t:'行番号 <b>3</b> を右クリック →「挿入」で、2行目と3行目の間に空の行を入れよう',h:'左の「3」を右クリック →「挿入」。「会議用のお茶」が4行目に下がればOK。',c:S=>S.all('A3:C3',a=>S.raw(a)==='')&&S.raw('B4')==='会議用のお茶'},
+         {t:'空いた3行目に「11/6」「タクシー代」「2100」を入れよう',h:'A3 に「11/6」→ Tab →「タクシー代」→ Tab →「2100」→ Enter。',c:S=>S.date('A3')==='11/6'&&S.raw('B3')!==''&&S.n('C3')===2100}],
+  done:'右クリックのメニューは「今いる場所でできること」の一覧。困ったら右クリック、も覚えておくと便利です。'},
+ {t:'太字と罫線',sit:'見出しと中身の区別がつかない。<br>しかも、画面にはうすい線が見えているのに、<b>印刷すると線が1本も出ない</b>！',
+  ch:[{t:'画面に線が見えているから、このままでOK',m:'ng',n:'画面のうすい線（目盛線）は<b>印刷されません</b>。'},
+      {t:'セルに「｜」や「ー」を打って線を作る',m:'ng',n:'計算や並べ替えができなくなってしまいます。'},
+      {t:'見出しを Ctrl ＋ B で太字に、表全体に「罫線 → 格子」',m:'best',n:'これで、印刷しても「表」に見えます。'}],
+  how:{keys:[{k:['Ctrl','B'],l:'太字（もう1回で元に戻る）'}],mouse:'範囲を選んで ホームの「罫線 ▼」→「格子」',pts:['画面のうすい線（目盛線）は<b>印刷されない</b>。印刷で線が必要なら罫線を引く','罫線は、<b>先に範囲を選んでから</b>ボタンを押す']},
+  data:{rows:20,cols:7,grid:[['日付','内容','金額'],['11/5','打ち合わせ交通費',1280],['11/8','会議用のお茶',3560],['11/12','郵送料',840],['11/20','コピー用紙',12800],['11/26','手土産',5400]],w:{B:130}},
+  tasks:[{t:'<b>A1〜C1</b>（見出し）を選んで <b>Ctrl ＋ B</b>',h:'A1 から C1 までドラッグ（または A1 で Shift ＋ → を2回）→ Ctrl ＋ B。',c:S=>S.all('A1:C1',a=>S.o(a).b)},
+         {t:'<b>A1〜C6</b> を選んで、ホームの「罫線 ▼」→「格子」',h:'表の中で Ctrl ＋ A を押すと A1〜C6 がまとめて選べます → ホームタブの「罫線」→「格子」。',c:S=>S.all('A1:C6',a=>S.o(a).bd)}],
+  done:'Ctrl ＋ P で印刷のイメージを見ると、線がちゃんと出ているのがわかります（印刷は第8章で）。'},
+ {t:'数字に桁区切りのカンマ',sit:'「1280000」……これ、いくら？<br>ゼロの数を指で数えてしまう。',
+  ch:[{t:'カンマを自分で打ち直す',m:'ok',n:'できますが、数が多いと大変です。'},
+      {t:'金額を選んで、ホームの「,」（桁区切りスタイル）ボタン',m:'best',n:'「1,280,000」のように<b>3けたごとのカンマ</b>がつきます。'},
+      {t:'そのままにしておく',m:'ng',n:'読みまちがいのもと。お金の表には、つけておきましょう。'}],
+  how:{mouse:'範囲を選んで ホームの「,」ボタン（または 右クリック →「セルの書式設定」→「数値（桁区切り）」）',pts:['<b>見た目が変わるだけ</b>で、中身の数字はそのまま。計算にも使える','本物の Excel では <b>Ctrl ＋ 1</b> でも「セルの書式設定」が開く']},
+  data:{rows:20,cols:7,grid:[['項目','金額'],['売上',1280000],['仕入',845500],['人件費',312000],['家賃',150000],['利益','=B2-B3-B4-B5']],bold:'A1:B1',w:{B:96}},
+  tasks:[{t:'<b>B2〜B6</b> を選んで「,」ボタンでカンマをつけよう',h:'B2 から B6 までドラッグ（B2 で Ctrl ＋ Shift ＋ ↓ でもOK）→ ホームタブの「,」。',c:S=>S.all('B2:B6',a=>S.o(a).fmt==='comma')}],
+  done:'利益の計算式のセルにも、ちゃんとカンマがつきました。'},
+ {t:'見出しを固定する',sit:'下にスクロールしたら見出しが見えなくなって、<br>どの列が「金額」だったか、わからなくなった……。',
+  ch:[{t:'見出しを何行かおきにコピーしておく',m:'ng',n:'並べ替えや集計のときに、じゃまになってしまいます。'},
+      {t:'毎回いちばん上まで戻って確認する',m:'ok',n:'できますが、何度も行き来するのは大変です。'},
+      {t:'表示タブ →「ウィンドウ枠の固定」→「先頭行の固定」',m:'best',n:'<b>1行目がずっと上に残った</b>まま、スクロールできます。'}],
+  how:{mouse:'表示タブ →「ウィンドウ枠の固定 ▼」→「先頭行の固定」',pts:['やめるときは、同じ場所の「ウィンドウ枠固定の解除」','この設定は、印刷には影響しない']},
+  data:{rows:65,cols:7,grid:KEIHI,bold:'A1:D1',w:{B:120}},
+  tasks:[{t:'表示タブから「先頭行の固定」をしよう',h:'上の緑の帯の「表示」→「ウィンドウ枠の固定」→「先頭行の固定」。',c:()=>X.freeze},
+         {t:'<b>Ctrl ＋ ↓</b> などで下へ移動して、見出しが残っているのを確かめよう',h:'Ctrl を押したまま ↓。いちばん上に「日付・内容・金額・担当」が残っていればOK。',c:()=>X.freeze&&(X.scrolled||X.sel.ar>=25)}],
+  done:'長い名簿や明細では、まずこれ。どの列が何か、迷わなくなります。'}]},
+
+{t:'かんたん関数',lead:'「＝」で計算。合計・平均・最大・最小・四捨五入',sheet:'第6章',
+ sum:[{m:'=B2*C2',l:'計算式は「=」から（* かけ算、/ わり算）'},{m:'ホーム →「Σ」→ Enter',l:'合計（=SUM(範囲)）'},{m:'=AVERAGE(範囲)',l:'平均'},{m:'=MAX(範囲) ／ =MIN(範囲)',l:'最大・最小'},{m:'=ROUND(数値, 0)',l:'四捨五入して整数に'}],
+ sc:[
+ {t:'「＝」で計算する',sit:'「単価 × 数量」を電卓で計算して、金額のセルに打ちこんでいる。<br>数量が変わるたびに、計算し直し……。',
+  ch:[{t:'電卓で計算して、答えを打つ',m:'ng',n:'数量が変わっても<b>金額は自動で変わりません</b>。直し忘れのもとです。'},
+      {t:'金額のセルに「=B2*C2」と入力する',m:'best',n:'<b>「=」で始めると計算式</b>になり、数字が変わると答えも自動で変わります。'},
+      {t:'金額のセルに「B2×C2」と打つ',m:'ng',n:'ただの文字として入ってしまいます。計算させるには「=」から始めます。'}],
+  how:{pts:['計算式は<b>「=」から始める</b>（Shift ＋ ほ）','かけ算は <b>*</b>（Shift ＋ け）、わり算は <b>/</b>（め のキー）、たし算は +、ひき算は -','「=」のあとで<b>セルをクリックすると、番地が自動で入る</b>（打たなくてOK）','半角で入力するのが基本']},
+  data:{rows:20,cols:7,grid:[['品名','単価','数量','金額'],['ノート',150,10],['ボールペン',120,20],['付せん',280,5],['ファイル',90,30],['のり',110,8]],bold:'A1:D1',w:{A:84},sel:'D2'},
+  tasks:[{t:'<b>D2</b> に <b>=B2*C2</b> と入力して Enter（1500 になればOK）',h:'D2 を選んで「=」→ B2 をクリック →「*」→ C2 をクリック → Enter。全部キーボードで打ってもOK。',c:S=>S.raw('D2')[0]==='='&&S.n('D2')===1500},
+         {t:'<b>D2</b> の■を <b>D6</b> までドラッグして、計算式をコピーしよう',h:'D2 をクリック → 右下の■を、行番号「6」までドラッグ。',c:S=>[3,4,5,6].every(r=>S.raw('D'+r)[0]==='='&&S.n('D'+r)===S.n('B'+r)*S.n('C'+r))},
+         {t:'<b>C3</b> の数量を好きな数に変えてみよう（D3 の金額が自動で変わる）',h:'C3 をクリックして、たとえば「50」と打って Enter。',c:S=>S.n('C3')!==20&&S.raw('D3')[0]==='='&&S.n('D3')===S.n('B3')*S.n('C3')}],
+  done:'■でコピーすると「=B3*C3」「=B4*C4」…と、行に合わせて自動でずれてくれます。数式バー（fx の右）で中身を確かめてみてください。'},
+ {t:'合計を出す（SUM）',sit:'金額を全部たした「合計」を出したい。<br>電卓でひとつずつ……？',
+  ch:[{t:'=D2+D3+D4+D5+D6 と入力する',m:'ok',n:'正しく計算できます。でも行が増えるたびに、式が長くなる一方です。'},
+      {t:'ホームの「Σ（オートSUM）」ボタン → Enter',m:'best',n:'上の数字の範囲を<b>自動で見つけて</b>、合計の式を入れてくれます。'},
+      {t:'電卓でたして、答えを打つ',m:'ng',n:'数字が変わっても、合計が変わりません。'}],
+  how:{mouse:'合計を出したいセルを選んで ホームの「Σ」→ 範囲が囲まれたのを確認して Enter',pts:['入る式は <b>=SUM(D2:D6)</b>。「D2 から D6 までをたす」という意味','<b>「:」（コロン）は「〜から〜まで」</b>','範囲がちがっていたら、Enter の前にドラッグで選び直せる']},
+  data:{rows:20,cols:7,grid:[['品名','単価','数量','金額'],['ノート',150,10,'=B2*C2'],['ボールペン',120,20,'=B3*C3'],['付せん',280,5,'=B4*C4'],['ファイル',90,30,'=B5*C5'],['のり',110,8,'=B6*C6'],['合計']],bold:['A1:D1','A7'],w:{A:84},sel:'D7'},
+  tasks:[{t:'<b>D7</b> を選んで、ホームの「Σ」→ Enter で合計を出そう',h:'D7 が選ばれているのを確かめて、ホームタブの右のほうの「Σ オートSUM」→ そのまま Enter。',c:S=>S.raw('D7').includes('SUM')&&S.n('D7')===8880}],
+  done:'Σ は「数式」タブにもあります。合計は事務でいちばん使う計算です。'},
+ {t:'平均・最大・最小',sit:'研修のテストの点数表。<br><b>平均点・最高点・最低点</b>を出したい。',
+  ch:[{t:'=AVERAGE( )・=MAX( )・=MIN( ) を使う',m:'best',n:'<b>使い方は SUM とまったく同じ</b>。名前を変えるだけです。'},
+      {t:'点数を並べかえて、いちばん上と下を見る',m:'ok',n:'最高・最低はわかりますが、平均は出せません。'},
+      {t:'電卓で計算する',m:'ng',n:'人数が多いと大変です。'}],
+  how:{pts:['<b>=AVERAGE(範囲)</b>：平均','<b>=MAX(範囲)</b>：いちばん大きい数　<b>=MIN(範囲)</b>：いちばん小さい数','「=AVERAGE(」まで打ったら、<b>範囲をドラッグ</b>して Enter（最後の「)」は省略してもOK）','ホームの「Σ」の ▼ からも選べる']},
+  data:{rows:20,cols:7,grid:[['名前','点数','','項目','結果'],['青木',78,'','平均点'],['石井',92,'','最高点'],['上田',65,'','最低点'],['江口',88],['大野',71],['加藤',95],['木村',59]],bold:['A1:B1','D1:E1'],sel:'E2'},
+  tasks:[{t:'<b>E2</b> に平均点 <b>=AVERAGE(B2:B8)</b>',h:'E2 で「=AVERAGE(」と打ち、B2 から B8 までドラッグして Enter。',c:S=>S.raw('E2').includes('AVERAGE')&&Math.abs(S.n('E2')-548/7)<1e-9},
+         {t:'<b>E3</b> に最高点 <b>=MAX(B2:B8)</b>',h:'E3 で「=MAX(」→ B2〜B8 をドラッグ → Enter。',c:S=>S.raw('E3').includes('MAX')&&S.n('E3')===95},
+         {t:'<b>E4</b> に最低点 <b>=MIN(B2:B8)</b>',h:'E4 で「=MIN(」→ B2〜B8 をドラッグ → Enter。',c:S=>S.raw('E4').includes('MIN')&&S.n('E4')===59}],
+  done:'平均点は「78.2857…」と小数がたくさん出ました。次の場面で、これを整える方法を覚えます。'},
+ {t:'四捨五入（ROUND）',sit:'忘年会の会費 10,000円を3人でわったら、「<b>3333.333333</b>」。<br>円の単位にしたい！',
+  ch:[{t:'電卓の答えを見て、手で打つ',m:'ng',n:'金額が変わるたびに打ち直しです。'},
+      {t:'「小数点以下の表示桁数を減らす」ボタンで見た目だけ整える',m:'ok',n:'見た目は整いますが、<b>中身は小数のまま</b>。合計したときに1円ずれることがあります。'},
+      {t:'=ROUND(B2/3, 0) のように ROUND で囲む',m:'best',n:'<b>四捨五入して、指定したけた数</b>にしてくれます。'}],
+  how:{pts:['<b>=ROUND(数値, けた数)</b>','けた数が <b>0</b> → 整数（3333.33… → 3333）','けた数が <b>1</b> → 小数第1位まで（78.28… → 78.3）','「小数点以下の表示桁数を減らす」ボタンは<b>見た目だけ</b>。中身は小数のままなので、合計で1円ずれることがある']},
+  data:{rows:20,cols:7,grid:[['項目','金額','1人あたり（3人）'],['忘年会',10000],['お土産',5000]],bold:'A1:C1',w:{C:130},sel:'C2'},
+  tasks:[{t:'<b>C2</b> に <b>=ROUND(B2/3,0)</b> と入力（3333 になればOK）',h:'C2 で「=ROUND(」→ B2 をクリック →「/3,0」→ Enter。',c:S=>S.raw('C2').includes('ROUND')&&S.n('C2')===3333},
+         {t:'<b>C3</b> にも同じように（1667 になればOK）。C2 の■をドラッグしてもOK',h:'C2 の右下の■を、行番号「3」までドラッグ。',c:S=>S.raw('C3').includes('ROUND')&&S.n('C3')===1667}],
+  done:'ROUND は、1人あたりの金額や税金の計算でよく使います。'}]},
+
+{t:'探す・並べる・絞り込む',lead:'大きな表から、必要な情報をすばやく取り出す',sheet:'第7章',
+ sum:[{k:['Ctrl','F'],l:'検索'},{m:'セルを1つ選んで データ →「昇順」「降順」',l:'並べ替え'},{k:['Ctrl','Shift','L'],l:'フィルター（絞り込み）のオン／オフ'}],
+ sc:[
+ {t:'検索する',sit:'200人の名簿から「<b>高橋 美咲</b>」さんを探したい。<br>上から目で追っていく……？',
+  ch:[{t:'名簿を上から目で探す',m:'ng',n:'見落としやすく、時間もかかります。'},
+      {t:'名前の順に並べ替えてから探す',m:'ok',n:'見つけやすくはなりますが、表の順番が変わってしまいます。'},
+      {t:'Ctrl ＋ F で名前を入れて「次を検索」',m:'best',n:'<b>見つかったセルに一瞬で</b>移動します。'}],
+  how:{keys:[{k:['Ctrl','F'],l:'検索'}],pts:['名字だけ・名前だけでも探せる','同じ文字が何か所かあるときは、「次を検索」を押すたびに次へ','閉じるときは Esc']},
+  data:ROS,
+  tasks:[{t:'<b>Ctrl ＋ F</b> で検索の画面を出そう',h:'Ctrl を押したまま F。右側に「検索と置換」が出ます。',c:S=>S.ev('findOpen')},
+         {t:'「高橋 美咲」さんを探して、そのセルを選んだ状態にしよう',h:'「美咲」と入れて「次を検索」（または Enter）。「高橋」だと、ほかの高橋さんにも止まります。',c:S=>S.raw(S.act()).replace(/[\s　]/g,'')==='高橋美咲'}],
+  done:'取引先名・品番・伝票番号など、「どこにあったっけ？」は全部 Ctrl ＋ F で解決します。'},
+ {t:'並べ替える',sit:'売上の<b>多い順</b>に並べて、上位3人を報告したい。',
+  ch:[{t:'「売上」の列のどこか1つのセルを選んで、データタブの「降順」',m:'best',n:'<b>セルを1つ選ぶだけ</b>で、表全体が行ごと並びかわります。'},
+      {t:'「売上」の列を全部選んでから並べ替える',m:'ng',n:'<b>売上の数字だけが動いて、名前とずれてしまう</b>危険があります（本物の Excel では確認の画面が出ます）。'},
+      {t:'上位の人を探して、手で表を作り直す',m:'ng',n:'時間がかかるうえ、まちがいのもとです。'}],
+  how:{mouse:'並べたい列のセルを1つ選ぶ → データタブの「降順」（大きい順）／「昇順」（小さい順）',pts:['<b>降順</b>＝大きい順・新しい順、<b>昇順</b>＝小さい順・古い順','列ぜんぶを選ばず、<b>セルを1つだけ</b>選ぶのがコツ（列だけ並べ替えると、名前と数字がずれる危険がある）','元の順番に戻すときは「No.」の列で昇順']},
+  data:Object.assign({},ROS,{sel:'E2'}),
+  tasks:[{t:'売上の多い順（<b>降順</b>）に並べ替えよう',h:'E列（売上）のどこか1つのセルをクリック → 上の「データ」タブ →「降順」。',c:S=>S.sortedBy('E',-1)},
+         {t:'「No.」の小さい順（<b>昇順</b>）に並べ替えて、元の順番に戻そう',h:'A列（No.）のどこか1つのセルをクリック → データタブ →「昇順」。',c:S=>S.sortedBy('A',1)}],
+  done:'元に戻すための「No.」の列を最初に作っておくと、安心して並べ替えられます。'},
+ {t:'絞り込む（フィルター）',sit:'名簿のうち、「<b>営業部</b>」の人だけを見たい。',
+  ch:[{t:'営業部以外の行を削除する',m:'ng',n:'<b>大事なデータが消えてしまいます</b>。'},
+      {t:'Ctrl ＋ Shift ＋ L（フィルター）→ 部署の ▼ で「営業部」だけにチェック',m:'best',n:'<b>ほかの人は消えずに、かくれるだけ</b>です。'},
+      {t:'部署で並べ替えて、営業部の人を集める',m:'ok',n:'集まりますが、ほかの部署の人も見えたままです。'}],
+  how:{keys:[{k:['Ctrl','Shift','L'],l:'フィルターのオン／オフ'}],pts:['ほかの行は<b>消えずに、かくれるだけ</b>（絞り込みたいときに行を削除しない）','見出しに ▼ が出る。▼ から、表示したいものだけにチェック','「(すべて選択)」のチェックを外してから、営業部にだけチェックを入れると早い','左の行番号が<b>青く</b>なっていたら、絞り込み中のサイン']},
+  data:Object.assign({},ROS,{sel:'C2'}),
+  tasks:[{t:'<b>Ctrl ＋ Shift ＋ L</b> で、見出しに ▼ を出そう',h:'表の中のセルを選んだまま、Ctrl と Shift を押しながら L。',c:()=>!!X.filter},
+         {t:'「部署」の ▼ から、「営業部」だけを表示しよう',h:'C1「部署」の ▼ をクリック →「(すべて選択)」のチェックを外す →「営業部」にチェック → OK。',c:()=>X.filter&&JSON.stringify(X.filter.crit[2])==='["営業部"]'},
+         {t:'もう一度 <b>Ctrl ＋ Shift ＋ L</b> を押して、全員の表示に戻そう',h:'Ctrl と Shift を押しながら L。▼ が消えて、全員が見えればOK。',c:()=>!X.filter}],
+  done:'絞り込んだ状態で範囲を選んでコピーすると、見えている行だけをコピーできます。'}]},
+
+{t:'印刷・PDF',lead:'紙1枚にきれいに収める。必要な部分だけ印刷する。PDFで渡す',sheet:'第8章',
+ sum:[{k:['Ctrl','P'],l:'印刷の画面（プレビューで確認）'},{m:'拡大縮小 →「すべての列を1ページに印刷」',l:'横幅を1枚に'},{m:'ページレイアウト →「印刷範囲の設定」',l:'表だけ印刷'},{m:'プリンター →「Microsoft Print to PDF」',l:'PDFで保存'}],
+ sc:[
+ {t:'1ページに収める',sit:'交通費の一覧を印刷したら、<b>右はしの列だけが2枚目</b>に分かれて出てきた……。',
+  ch:[{t:'2枚をテープで貼り合わせる',m:'ng',n:'……気持ちはわかります。でも、もっとかんたんな方法があります。'},
+      {t:'列の幅をひとつずつ狭くして調整する',m:'ok',n:'できますが、文字が切れたりして大変です。'},
+      {t:'Ctrl ＋ P →「すべての列を1ページに印刷」',m:'best',n:'<b>横幅が1枚に収まるように</b>、自動で縮小してくれます。'}],
+  how:{keys:[{k:['Ctrl','P'],l:'印刷の画面を開く'}],pts:['<b>右側のプレビューで、何ページになるか</b>を必ず見てから印刷','事務では「すべての列を1ページに印刷」がいちばん使いやすい','画面のうすい線は印刷されない（線が必要なら罫線）']},
+  data:{rows:30,cols:9,grid:KOTSU,w:KOTSU_W,bold:'A1:H1',bd:'A1:H25'},
+  tasks:[{t:'<b>Ctrl ＋ P</b> で印刷の画面を開こう（下の「1 / 2 ページ」に注目）',h:'Ctrl を押したまま P。',c:S=>S.ev('printOpen')},
+         {t:'「拡大縮小なし」を「<b>すべての列を1ページに印刷</b>」に変えて、1ページにしよう',h:'左の「拡大縮小」の欄をクリックして、「すべての列を1ページに印刷」を選ぶ。下が「1 / 1 ページ」になればOK。',c:()=>X.pvOpen&&paginate().pages.length===1}],
+  done:'印刷ボタンを押す前に、プレビューで「何ページか」を見る。これだけで紙のムダがなくなります。'},
+ {t:'必要な部分だけ印刷する',sit:'表の横に書いた<b>自分用のメモ</b>まで、いっしょに印刷されてしまう。<br>表だけを印刷したい！',
+  ch:[{t:'表だけを選んで、ページレイアウトタブ →「印刷範囲」→「印刷範囲の設定」',m:'best',n:'<b>選んだ範囲だけ</b>が印刷されるようになります。'},
+      {t:'印刷のたびに、メモを消す',m:'ok',n:'できますが、毎回消して書き直すのは手間です。'},
+      {t:'メモを白い文字にしてかくす',m:'ng',n:'見えないだけで、ページ数や配置に影響することがあります。'}],
+  how:{mouse:'範囲を選ぶ → ページレイアウトタブ →「印刷範囲 ▼」→「印刷範囲の設定」',pts:['表を選ぶときは、表の中で <b>Ctrl ＋ A</b> が速い','やめるときは「印刷範囲のクリア」']},
+  data:{rows:20,cols:8,grid:[['日付','内容','金額','担当'],['11/5','打ち合わせ交通費',1280,'小林'],['11/8','会議用のお茶',3560,'井上'],['11/12','郵送料',840,'小林'],['11/14','コピー用紙',4800,'井上'],['11/15','宅配便',1320,'小林'],['11/18','文房具',980,'井上'],['11/20','セミナー参加費',8000,'小林'],['11/22','タクシー代',2100,'井上'],['11/25','駐車場代',600,'小林'],['11/26','手土産',5400,'井上'],['11/28','郵送料',840,'小林']],set:{F2:'メモ：小林さんに金額を確認する',F3:'12/10 までに提出'},bold:'A1:D1',bd:'A1:D12',w:{B:120}},
+  tasks:[{t:'表（<b>A1〜D12</b>）を選ぼう（表の中で Ctrl ＋ A）',h:'表の中のセルをクリック → Ctrl ＋ A。',c:S=>S.sel()==='A1:D12'},
+         {t:'ページレイアウトタブ →「印刷範囲」→「印刷範囲の設定」',h:'上の緑の帯の「ページレイアウト」→「印刷範囲」→「印刷範囲の設定」。',c:()=>X.printArea&&rs(X.printArea)==='A1:D12'},
+         {t:'<b>Ctrl ＋ P</b> で、メモが印刷されないことを確かめよう',h:'Ctrl ＋ P。右のプレビューにメモがなければOK。',c:S=>S.ev('printOpen')}],
+  done:'毎月使う表なら、一度設定しておけば次からはそのまま Ctrl ＋ P だけで済みます。'},
+ {t:'PDFにして渡す',sit:'「この表、<b>PDFにしてメールで送って</b>」と頼まれた。',
+  ch:[{t:'紙に印刷して、スキャンする',m:'ok',n:'できますが、紙もスキャナーも必要です。'},
+      {t:'Ctrl ＋ P → プリンターを「Microsoft Print to PDF」にして印刷',m:'best',n:'紙に印刷するかわりに、<b>PDFファイルとして保存</b>されます。'},
+      {t:'画面をスマホで撮影して送る',m:'ng',n:'読みにくく、仕事の書類としてはNGです。'}],
+  how:{keys:[{k:['Ctrl','P'],l:'印刷の画面を開く'}],pts:['プリンターを「Microsoft Print to PDF」に → 印刷 → ファイル名と保存場所を決めて保存','「ファイル」→「エクスポート」→「PDF/XPS ドキュメントの作成」でも作れる','PDFにする前に、プレビューで1ページに収まっているかも確認']},
+  data:{rows:30,cols:9,grid:KOTSU,w:KOTSU_W,bold:'A1:H1',bd:'A1:H25'},
+  tasks:[{t:'<b>Ctrl ＋ P</b> で印刷の画面を開こう',h:'Ctrl を押したまま P。',c:S=>S.ev('printOpen')},
+         {t:'プリンターを「<b>Microsoft Print to PDF</b>」に変えよう',h:'左の「プリンター」の欄をクリックして選ぶ。',c:()=>X.ps.printer==='pdf'},
+         {t:'「印刷」を押して、名前をつけて保存しよう',h:'左上の大きな「印刷」ボタン → ファイル名を確かめて「保存」。',c:S=>S.ev('pdf')}],
+  done:'PDFなら、相手のパソコンに Excel がなくても、同じ見た目で読めます。'}]},
+
+{t:'総仕上げ',lead:'交通費精算表を、提出できる形に仕上げる',sheet:'総仕上げ',mission:1,
+ sum:[{m:'行の削除 → 並べ替え → 太字 → 合計 → カンマ → 罫線 → 列幅 → 保存',l:'仕上げの順番の一例'}],
+ sc:[
+ {t:'交通費精算表を仕上げる',sit:'上司から「先月の交通費、まとめて提出して」。<br>メモ書きのように入力した表を、<b>提出できる形</b>に仕上げよう。',
+  intro:'下の8つを、これまでの章の技を使ってクリアしてください。<b>上から順番にやると、つまづきにくい</b>です。こまったら、それぞれの「ヒント」を見てください。',
+  data:{rows:20,cols:7,grid:[['日付','行き先','内容','交通手段','金額'],['11/20','横浜','取引先で打ち合わせ','電車',640],['11/5','品川','セミナー参加','電車',480],['11/12','新宿','展示会の下見','電車',520],['11/12','新宿','展示会の下見（重複）','電車',520],['11/26','川崎','納品の立ち会い','タクシー',3280],['11/8','渋谷','会議資料の受け取り','バス',230],['11/18','大宮','研修会の受付手伝い','電車',1140]],w:{A:44,B:44,C:60,D:44,E:40}},
+  tasks:[{t:'「（重複）」と書かれた行を、行ごと削除する',h:'「（重複）」の行の、左の行番号を右クリック →「削除」。（第5章）',c:S=>!S.any(v=>v.includes('重複'))&&S.amounts().length===6},
+         {t:'日付の古い順（昇順）に並べ替える',h:'A列（日付）のセルを1つ選んで → データタブ →「昇順」。（第7章）',c:S=>S.datesAsc()},
+         {t:'見出し（1行目）を太字にする',h:'A1〜E1 を選んで Ctrl ＋ B。（第5章）',c:S=>S.all('A1:E1',a=>S.o(a).b)},
+         {t:'金額のいちばん下に、合計を出す（SUM）',h:'金額の列の、データのすぐ下のセル（E8）を選んで → ホームの「Σ」→ Enter。（第6章）',c:S=>!!S.sumRow()},
+         {t:'金額（合計もふくむ）に、桁区切りのカンマをつける',h:'E2 から合計のセルまで選んで → ホームの「,」。（第5章）',c:S=>{const r=S.sumRow();if(!r)return false;return S.all('E2:E'+r,a=>S.o(a).fmt==='comma')}},
+         {t:'表（見出し〜合計の行）に格子の罫線を引く',h:'A1 から合計の行の E 列までを選んで（A1 で Shift ＋ クリック も便利）→ ホームの「罫線」→「格子」。（第5章）',c:S=>{const r=S.sumRow();if(!r)return false;return S.all('A1:E'+r,a=>S.o(a).bd)}},
+         {t:'列の幅を整えて、全部の文字が読めるようにする',h:'A〜E の列番号の境目を、それぞれダブルクリック。太字やカンマで幅が変わるので、最後にやるのがおすすめ。（第5章）',c:S=>['A','B','C','D','E'].every(L=>S.fits(L))},
+         {t:'ぜんぶできたら、最後に Ctrl ＋ S で保存する',h:'上の7つにチェックがついてから Ctrl ＋ S。（第2章）',save:1}],
+  done:'これで提出できる表のできあがりです。事務の Excel 作業の多くは、この組み合わせでこなせます。'}]}
+];
+
+/* ===== 画面の進行 ===== */
+const SV='xlkiso-v1';let PROG={};try{PROG=JSON.parse(localStorage.getItem(SV)||'{}')||{}}catch(e){PROG={}}
+function saveProg(){try{localStorage.setItem(SV,JSON.stringify(PROG))}catch(e){}}
+const sid=(ci,si)=>ci+'-'+si;
+const chDone=ci=>CH[ci].sc.every((s,si)=>PROG[sid(ci,si)]);
+const totalSc=CH.reduce((a,c)=>a+c.sc.length,0);
+function progTop(){const d=Object.keys(PROG).filter(k=>PROG[k]).length;$('progTop').textContent='クリア '+d+' / '+totalSc}
+const KC=k=>k.map(x=>'<span class="kc">'+esc(x)+'</span>').join('<span class="plus">＋</span>');
+
+const S={
+ raw:a=>{const p=pa(a);return rawAt(p.r,p.c)},
+ n:a=>{const p=pa(a);X.cache.clear();const v=val(p.r,p.c);return typeof v==='number'?v:NaN},
+ t:a=>{const p=pa(a);return disp(p.r,p.c).t},
+ o:a=>{const p=pa(a);return X.cells[K(p.r,p.c)]||{}},
+ date:a=>{const d=dateP(S.raw(a));return d?d.mo+'/'+d.dd:null},
+ act:()=>AD(X.sel.ar,X.sel.ac),
+ sel:()=>rs(selR()),
+ ev:t=>X.events.slice(App.evFrom).some(e=>e.t===t),
+ cnt:t=>X.events.slice(App.evFrom).filter(e=>e.t===t).length,
+ all:(g,fn)=>{const R=pr(g);for(let r=R.r0;r<=R.r1;r++)for(let c=R.c0;c<=R.c1;c++)if(!fn(AD(r,c)))return false;return true},
+ any:fn=>Object.values(X.cells).some(o=>o.v&&fn(o.v)),
+ fits:L=>{const c=colIdx(L);for(let r=0;r<X.rows;r++){if(!filled(r,c)||X.hidden.has(r))continue;const o=X.cells[K(r,c)]||{},d=disp(r,c);if(/^#+$/.test(d.t))return false;if(tw(d.t,o.b)>X.colW[c]-5)return false}return true},
+ sortedBy:(L,dir)=>{const c=colIdx(L);let prev=null;for(let r=1;r<=200;r++){const nm=rawAt(r,1),sa=numP(rawAt(r,4)),v=numP(rawAt(r,c));if(ROSTER_SALES[nm]!==sa)return false;if(prev!==null&&(v-prev)*dir<0)return false;prev=v}return true},
+ amounts:()=>{const a=[];for(let r=1;r<X.rows;r++){const s=rawAt(r,4);if(s&&s[0]!=='='&&numP(s)!==null)a.push(numP(s))}return a},
+ datesAsc:()=>{const d=[];for(let r=1;r<X.rows;r++){const x=dateP(rawAt(r,0));if(x)d.push(x.d)}if(d.length!==6)return false;for(let i=1;i<d.length;i++)if(d[i]<d[i-1])return false;return true},
+ sumRow:()=>{X.cache.clear();for(let r=1;r<X.rows;r++){const s=rawAt(r,4);if(s[0]==='='&&s.includes('SUM')){const v=val(r,4);if(v===6290)return r+1}}return 0}};
+
+const App={ci:0,si:0,ph:'scene',pick:null,ti:0,evFrom:0,hint:{},okAt:null};
+X.onChange=()=>App.check();
+App.check=function(){
+ if(App.ph!=='practice')return;const sc=CH[App.ci].sc[App.si];
+ if(CH[App.ci].mission){
+  const st=sc.tasks.map(t=>t.save?false:!!t.c(S)),others=st.slice(0,-1).every(Boolean);
+  if(others){if(App.okAt===null)App.okAt=X.events.length}else App.okAt=null;
+  if(others&&X.events.slice(App.okAt).some(e=>e.t==='save'))st[st.length-1]=true;
+  App.mst=st;if(st.every(Boolean)){finish();return}panel();return}
+ let moved=false;
+ while(App.ti<sc.tasks.length&&sc.tasks[App.ti].c(S)){App.ti++;App.evFrom=X.events.length;moved=true}
+ if(App.ti>=sc.tasks.length){finish();return}
+ if(moved)panel()};
+function finish(){PROG[sid(App.ci,App.si)]=1;saveProg();progTop();App.ph='done';panel();dots()}
+
+function route(){
+ const h=location.hash.slice(1);
+ document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+ const m=/^ch(\d)$/.exec(h);
+ if(m&&CH[+m[1]-1]){$('vLesson').classList.add('on');openCh(+m[1]-1);window.scrollTo(0,0);return}
+ if(h==='keys'){$('vCheat').classList.add('on');window.scrollTo(0,0);return}
+ $('vHome').classList.add('on');cards()}
+window.addEventListener('hashchange',route);
+const go=h=>{if(location.hash==='#'+h)route();else location.hash=h};
+$('goHome').onclick=$('navHome').onclick=()=>go('home');$('navCheat').onclick=()=>go('keys');
+$('startBtn').onclick=()=>{const i=CH.findIndex((c,ci)=>!chDone(ci));go('ch'+((i<0?0:i)+1))};
+
+function cards(){
+ $('chCards').innerHTML=CH.map((c,ci)=>{const d=c.sc.filter((s,si)=>PROG[sid(ci,si)]).length,ks=c.sum.filter(x=>x.k).slice(0,3);
+  return'<button class="card'+(c.star?' star':'')+(d===c.sc.length?' fin':'')+'" data-ch="'+ci+'"><span class="no">'+(c.mission?'総仕上げ':'第'+(ci+1)+'章')+(c.star?'　いちばん便利':'')+'</span><h3>'+esc(c.t)+'</h3><p>'+esc(c.lead)+'</p><div class="ks">'+(ks.length?ks.map(x=>KC(x.k)).join('　'):'')+'</div><div class="bar"><i style="width:'+(100*d/c.sc.length)+'%"></i></div></button>'}).join('');
+ $('chCards').onclick=e=>{const b=e.target.closest('[data-ch]');if(b)go('ch'+(+b.dataset.ch+1))}}
+
+function openCh(ci){App.ci=ci;const c=CH[ci];$('lNo').textContent=c.mission?'総仕上げ':'第'+(ci+1)+'章';$('lTitle').textContent=c.t;
+ let si=c.sc.findIndex((s,i)=>!PROG[sid(ci,i)]);if(si<0)si=0;startScene(si)}
+function dots(){const c=CH[App.ci];$('lDots').innerHTML=c.sc.map((s,i)=>'<button data-si="'+i+'" class="'+(i===App.si&&App.ph!=='sum'?'cur ':'')+(PROG[sid(App.ci,i)]?'ok':'')+'">'+(i+1)+'. '+esc(s.t)+'</button>').join('')+(c.mission?'':'<button data-si="sum" class="'+(App.ph==='sum'?'cur':'')+'">まとめ</button>')}
+$('lDots').onclick=e=>{const b=e.target.closest('[data-si]');if(!b)return;if(b.dataset.si==='sum'){App.ph='sum';panel();dots()}else startScene(+b.dataset.si)};
+function lock(on){X.locked=on;const L=$('lock');L.classList.toggle('off',!on);L.firstElementChild.innerHTML=CH[App.ci].mission?'左の「はじめる」を押すと、<br>ここで作業できます':'左の「どうする？」に答えると、<br>ここで練習できます';$('keyshow').classList.remove('on');if(on){ed.blur()}}
+function startScene(si){App.si=si;App.pick=null;startPractice()}
+function startPractice(){const sc=CH[App.ci].sc[App.si];loadSheet(sc.data);App.ph='practice';App.ti=0;App.evFrom=0;App.hint={};App.okAt=null;App.mst=null;lock(false);panel();dots();setTimeout(()=>{placeBoxes();focusEd()},30)}
+
+function howHTML(h,compact){if(!h)return'';let s='';
+ (h.keys||[]).forEach(x=>s+='<div class="krow">'+KC(x.k)+'<em>'+esc(x.l||'')+'</em></div>');
+ if(h.mouse)s+='<div class="mouse">'+h.mouse+'</div>';
+ if(!compact&&h.pts)s+='<ul class="pts">'+h.pts.map(p=>'<li>'+p+'</li>').join('')+'</ul>';
+ return s}
+const MK={best:'◎',ok:'△',ng:'✕'};
+function panel(){
+ const c=CH[App.ci],sc=c.sc[App.si],lp=$('lp');let h='';
+ if(App.ph==='sum'){
+  const next=App.ci+1<CH.length;
+  h='<div class="yay"><div class="big">'+(chDone(App.ci)?'第'+(App.ci+1)+'章 クリア！':'第'+(App.ci+1)+'章のまとめ')+'</div></div><p style="margin:10px 0 4px">この章で覚えたこと</p><ul class="sumk">'+
+   c.sum.map(x=>'<li>'+(x.k?KC(x.k):'<span>'+esc(x.m)+'</span>')+'<em>'+esc(x.l)+'</em></li>').join('')+'</ul>'+
+   '<div class="real"><b>本物の Excel でもやってみよう。</b>　'+'<a class="dl" href="excel-renshu-shokyu.xlsx" download="Excel練習ファイル_初級編.xlsx">練習ファイル（Excel練習ファイル_初級編.xlsx）</a>の「'+esc(c.sheet)+'」シートに、同じ練習が入っています。</div>'+
+   '<div class="brow">'+(next?'<button class="btn main" data-a="nextCh">次の章へ →</button>':'')+'<button class="btn sub" data-a="home">章のいちらんへ</button></div>';
+  lp.innerHTML=h;return}
+ h='<span class="tag">'+(c.mission?'ミッション':'練習 '+(App.si+1)+' / '+c.sc.length)+'</span><h3>'+esc(sc.t)+'</h3><div class="sit mini">'+sc.sit+'</div>';
+ if(c.mission&&App.ph==='practice')h+='<p style="font-size:15px;margin:0 0 6px">'+sc.intro+'</p>';
+ if(App.ph==='practice'||App.ph==='done'){
+  if(!c.mission)h+='<div class="how" style="border-top:0;margin-top:0;padding-top:0"><h4>やり方</h4>'+howHTML(sc.how)+'</div>';
+  h+='<p style="margin:10px 0 4px;font-weight:700">やってみよう'+(App.ph==='practice'?'<span style="font-weight:400;color:var(--sub);font-size:14px">　右の Excel で操作すると、自動でチェックがつきます</span>':'')+'</p><ol class="tasks">';
+  sc.tasks.forEach((t,i)=>{let cl;if(App.ph==='done')cl='done';else if(c.mission)cl=App.mst&&App.mst[i]?'done':'now';else cl=i<App.ti?'done':i===App.ti?'now':'later';
+   h+='<li class="'+cl+'">'+t.t+(cl==='now'?'<div><button class="hbtn" data-hint="'+i+'">'+(App.hint[i]?'ヒントを閉じる':'ヒントを見る')+'</button></div>'+(App.hint[i]?'<div class="hint">'+t.h+'</div>':''):'')+'</li>'});
+  h+='</ol>';
+  if(App.ph==='practice')h+='<div class="brow"><button class="btn sub" data-a="reset">最初からやり直す</button></div>';
+  else{const last=App.si+1>=c.sc.length;
+   h+='<div class="yay"><div class="big">できた！</div></div><div class="tip">'+sc.done+'</div><div class="brow">'+
+   (c.mission?'<button class="btn main" data-a="home">章のいちらんへ</button>':last?'<button class="btn main" data-a="sum">この章のまとめへ →</button>':'<button class="btn main" data-a="next">次の場面へ →</button>')+'<button class="btn sub" data-a="reset">もう一度練習する</button></div>'}}
+ lp.innerHTML=h}
+$('lp').addEventListener('click',e=>{
+ const hb=e.target.closest('[data-hint]');if(hb){const i=+hb.dataset.hint;App.hint[i]=!App.hint[i];panel();focusEd();return}
+ const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+ if(a==='practice'||a==='reset')startPractice();
+ if(a==='next')startScene(App.si+1);
+ if(a==='sum'){App.ph='sum';panel();dots()}
+ if(a==='nextCh')go('ch'+(App.ci+2));
+ if(a==='home')go('home');
+ if(a!=='practice'&&a!=='reset')$('lp').scrollTop=0;
+ if(innerWidth<980&&(a==='practice'||a==='reset'))sim.scrollIntoView({behavior:'smooth',block:'start'})});
+
+function cheat(){$('cgrid').innerHTML=CH.map((c,ci)=>'<div class="cbox"><h3>'+(c.mission?'総仕上げ':'第'+(ci+1)+'章　')+esc(c.mission?'':c.t)+'</h3><ul>'+c.sum.map(x=>'<li>'+(x.k?KC(x.k):'<span>'+esc(x.m)+'</span>')+'<em>'+esc(x.l)+'</em></li>').join('')+'</ul></div>').join('')}
+cheat();progTop();route();
+}
+</script>
+</body></html>
