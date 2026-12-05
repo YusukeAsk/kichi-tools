@@ -1,4 +1,4 @@
-// エクセル基礎：初級編・中級編…の入口のページ
+// エクセル基礎：初級編などの入口のページ
 // 各編の練習ページは /excel/<編>/ に単独のページとして置いている（全画面でキー操作を受け取るため）。
 import { injectCss } from "./common.js";
 
@@ -9,8 +9,7 @@ const LEVELS = [
     chapters: ["画面と入力のきほん", "失敗してもだいじょうぶ（元に戻す・保存）", "コピー・貼り付け", "一瞬で移動・選択", "表を見やすく整える", "かんたん関数", "探す・並べる・絞り込む", "印刷・PDF", "総仕上げ（交通費精算表を仕上げる）"],
     keys: [["Ctrl", "Z"], ["Ctrl", "C"], ["Ctrl", "Shift", "↓"]],
     file: { href: "/excel/shokyu/excel-renshu-shokyu.xlsx", name: "Excel練習ファイル_初級編.xlsx" }
-  },
-  { name: "中級編", ready: false, desc: "準備中です。" }
+  }
 ];
 
 injectCss("tk-excel-style", `
